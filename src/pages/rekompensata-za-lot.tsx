@@ -1,17 +1,41 @@
 import React from "react";
 import { SEO } from "@/components/SEO";
+import { JsonLd, createOrganizationSchema, createArticleSchema, createFAQSchema } from "@/components/JsonLd";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plane, Euro, Clock, CheckCircle2, TrendingUp, FileCheck } from "lucide-react";
 import Link from "next/link";
 
 export default function RekompensataZaLot() {
+  const organizationSchema = createOrganizationSchema();
+  const articleSchema = createArticleSchema({
+    headline: "Rekompensata za Lot – Kompleksowy Przewodnik 2026",
+    description: "Wszystko o rekompensacie za zakłócenia lotów. Poznaj swoje prawa, kwoty odszkodowań i procedurę dochodzenia roszczeń.",
+    datePublished: "2026-01-07",
+    dateModified: "2026-01-07",
+    url: "https://rekompensatalot.info/rekompensata-za-lot"
+  });
+  const faqSchema = createFAQSchema([
+    {
+      question: "Czym jest rekompensata za lot?",
+      answer: "Rekompensata za lot to odszkodowanie finansowe, które przysługuje pasażerom w przypadku anulowania lotu, znacznych zmian rozkładu lub odmowy przyjęcia na pokład. Wysokość rekompensaty wynosi od 250 do 600 EUR."
+    },
+    {
+      question: "Jak długo mogę ubiegać się o rekompensatę?",
+      answer: "W Polsce masz 3 lata od daty zdarzenia na złożenie reklamacji i dochodzenie odszkodowania. Termin ten może się różnić w zależności od kraju, w którym składasz wniosek."
+    }
+  ]);
+
   return (
     <>
-      <SEO
-        title="Rekompensata za Lot - Jak Uzyskać Pieniądze od Przewoźnika | RekompensataLot.pl"
-        description="Wszystko o rekompensacie za lot. Dowiedz się, jak otrzymać 250-600 EUR od linii lotniczej za anulowany lot, lot przesunięty lub zmianę terminu."
+      <SEO 
+        title="Rekompensata za Lot – Odszkodowanie 250-600 EUR | RekompensataLot.info"
+        description="Kompleksowy przewodnik po rekompensatach lotniczych. Sprawdź, kiedy przysługuje Ci odszkodowanie za zakłócenia lotów i jak je uzyskać."
+        url="https://rekompensatalot.info/rekompensata-za-lot"
       />
+      <JsonLd data={organizationSchema} />
+      <JsonLd data={articleSchema} />
+      <JsonLd data={faqSchema} />
       
       <main className="min-h-screen bg-background">
         <header className="border-b border-border bg-card">

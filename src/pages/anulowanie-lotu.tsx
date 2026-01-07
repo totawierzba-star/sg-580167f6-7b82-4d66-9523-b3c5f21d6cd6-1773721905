@@ -1,17 +1,41 @@
 import React from "react";
 import { SEO } from "@/components/SEO";
+import { JsonLd, createOrganizationSchema, createArticleSchema, createFAQSchema } from "@/components/JsonLd";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plane, AlertTriangle, CheckCircle2, Euro, Clock } from "lucide-react";
 import Link from "next/link";
 
 export default function AnulowanieLotu() {
+  const organizationSchema = createOrganizationSchema();
+  const articleSchema = createArticleSchema({
+    headline: "Anulowanie Lotu – Twoje Prawa i Rekompensata",
+    description: "Co zrobić gdy linia lotnicza anuluje Twój lot? Poznaj swoje prawa do odszkodowania do 600 EUR.",
+    datePublished: "2026-01-07",
+    dateModified: "2026-01-07",
+    url: "https://rekompensatalot.info/anulowanie-lotu"
+  });
+  const faqSchema = createFAQSchema([
+    {
+      question: "Czy za anulowanie lotu należy mi się rekompensata?",
+      answer: "Tak, jeśli lot został anulowany mniej niż 14 dni przed planowanym odlotem i nie było okoliczności nadzwyczajnych, przysługuje Ci odszkodowanie od 250 do 600 EUR zgodnie z rozporządzeniem UE 261/2004."
+    },
+    {
+      question: "Ile wynosi odszkodowanie za anulowanie lotu?",
+      answer: "Wysokość odszkodowania zależy od dystansu: 250 EUR (do 1500 km), 400 EUR (1500-3500 km), 600 EUR (powyżej 3500 km). Kwota może być zmniejszona o 50% jeśli otrzymałeś alternatywny lot z niewielkim opóźnieniem."
+    }
+  ]);
+
   return (
     <>
-      <SEO
-        title="Anulowanie Lotu - Twoje Prawa i Odszkodowanie | RekompensataLot.pl"
-        description="Co zrobić w przypadku anulowania lotu przez przewoźnika? Poznaj swoje prawa pasażera i dowiedz się, jak otrzymać rekompensatę 250-600 EUR."
+      <SEO 
+        title="Anulowanie Lotu – Odszkodowanie do 600 EUR | RekompensataLot.info"
+        description="Linia lotnicza anulowała Twój lot? Sprawdź, jak uzyskać rekompensatę do 600 EUR. Poznaj swoje prawa pasażera i procedurę dochodzenia odszkodowania."
+        url="https://rekompensatalot.info/anulowanie-lotu"
       />
+      <JsonLd data={organizationSchema} />
+      <JsonLd data={articleSchema} />
+      <JsonLd data={faqSchema} />
       
       <main className="min-h-screen bg-background">
         <header className="border-b border-border bg-card">

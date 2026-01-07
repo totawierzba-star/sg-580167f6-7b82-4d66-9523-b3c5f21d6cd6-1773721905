@@ -1,17 +1,41 @@
 import React from "react";
 import { SEO } from "@/components/SEO";
+import { JsonLd, createOrganizationSchema, createArticleSchema, createFAQSchema } from "@/components/JsonLd";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plane, Euro, FileText, CheckCircle2, AlertCircle } from "lucide-react";
 import Link from "next/link";
 
 export default function LotAnulowany() {
+  const organizationSchema = createOrganizationSchema();
+  const articleSchema = createArticleSchema({
+    headline: "Lot Anulowany – Jak Uzyskać Odszkodowanie?",
+    description: "Przewodnik po prawach pasażera w przypadku anulowanego lotu. Dowiedz się, jak otrzymać rekompensatę finansową.",
+    datePublished: "2026-01-07",
+    dateModified: "2026-01-07",
+    url: "https://rekompensatalot.info/lot-anulowany"
+  });
+  const faqSchema = createFAQSchema([
+    {
+      question: "Co robić gdy lot został anulowany?",
+      answer: "Zachowaj wszystkie dokumenty (potwierdzenie rezerwacji, boarding pass), poproś o pisemne potwierdzenie anulowania od linii lotniczej, a następnie złóż wniosek o rekompensatę w ciągu 3 lat od zdarzenia."
+    },
+    {
+      question: "Kiedy nie przysługuje odszkodowanie za lot anulowany?",
+      answer: "Odszkodowanie nie przysługuje gdy anulowanie nastąpiło z powodu okoliczności nadzwyczajnych (warunki pogodowe, strajki kontroli lotów, zagrożenia bezpieczeństwa) lub gdy zostałeś poinformowany o anulowaniu minimum 14 dni wcześniej."
+    }
+  ]);
+
   return (
     <>
-      <SEO
-        title="Lot Anulowany - Jak Uzyskać Rekompensatę od Przewoźnika | RekompensataLot.pl"
-        description="Przewoźnik anulował lot? Sprawdź, jakie prawa Ci przysługują i jak otrzymać 250-600 EUR rekompensaty finansowej za lot anulowany."
+      <SEO 
+        title="Lot Anulowany – Rekompensata do 600 EUR | RekompensataLot.info"
+        description="Twój lot został anulowany? Dowiedz się, jak uzyskać odszkodowanie od linii lotniczej. Sprawdź swoje prawa i możliwą kwotę rekompensaty."
+        url="https://rekompensatalot.info/lot-anulowany"
       />
+      <JsonLd data={organizationSchema} />
+      <JsonLd data={articleSchema} />
+      <JsonLd data={faqSchema} />
       
       <main className="min-h-screen bg-background">
         <header className="border-b border-border bg-card">
