@@ -9,8 +9,8 @@ interface SEOProps {
 
 // SEO elements that can be used in _document.tsx (returns JSX without Head wrapper)
 export function SEOElements({
-  title = "Hello World",
-  description = "Welcome to my app",
+  title = "RekompensataLot.pl - Odszkodowanie za Lot | Rekompensata za Przelot",
+  description = "Sprawdź swoje prawa pasażera. Odszkodowanie za anulowany lot, lot przesunięty lub zmianę godziny odlotu. Rekompensata 250-600 EUR od linii lotniczej.",
   image = "/og-image.png",
   url,
 }: SEOProps) {

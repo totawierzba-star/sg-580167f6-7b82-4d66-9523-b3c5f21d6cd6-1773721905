@@ -1,12 +1,340 @@
-import React from 'react'
+import React from "react";
+import { SEO } from "@/components/SEO";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Plane, Euro, Shield, Clock, FileText, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
 
 export default function Home() {
+  const situationCards = [
+    {
+      icon: Plane,
+      title: "Anulowany Lot",
+      description: "Linia lotnicza odwołała Twój lot? Możesz otrzymać rekompensatę.",
+      link: "/anulowany-lot",
+      color: "text-aviation-blue"
+    },
+    {
+      icon: Clock,
+      title: "Lot Przesunięty",
+      description: "Zmiana godziny odlotu? Sprawdź, czy należy Ci się odszkodowanie.",
+      link: "/lot-przesuniety",
+      color: "text-gold-accent"
+    },
+    {
+      icon: Euro,
+      title: "Rekompensata",
+      description: "Dowiedz się, ile pieniędzy możesz odzyskać od linii lotniczej.",
+      link: "/odszkodowanie-za-lot",
+      color: "text-aviation-blue"
+    }
+  ];
+
+  const compensationAmounts = [
+    { distance: "Do 1500 km", amount: "250 EUR", example: "Warszawa - Londyn" },
+    { distance: "1500-3500 km", amount: "400 EUR", example: "Warszawa - Barcelona" },
+    { distance: "Powyżej 3500 km", amount: "600 EUR", example: "Warszawa - Nowy Jork" }
+  ];
+
+  const steps = [
+    { step: "1", title: "Sprawdź swoją sytuację", desc: "Dowiedz się, czy przysługuje Ci odszkodowanie" },
+    { step: "2", title: "Zgromadź dokumenty", desc: "Potwierdzenie rezerwacji i boarding pass" },
+    { step: "3", title: "Złóż wniosek", desc: "Rozpocznij procedurę odszkodowania" },
+    { step: "4", title: "Otrzymaj pieniądze", desc: "250-600 EUR na Twoje konto" }
+  ];
+
   return (
-    <main className="min-h-screen bg-background flex items-center justify-center">
-      <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold text-foreground">Hello World</h1>
-        <p className="text-lg text-muted-foreground">This is going to be your softgen app, start by describing your project.</p>
-      </div>
-    </main>
-  )
+    <>
+      <SEO
+        title="RekompensataLot.pl - Odszkodowanie za Lot | Rekompensata za Przelot"
+        description="Sprawdź swoje prawa pasażera. Odszkodowanie za anulowany lot, lot przesunięty lub zmianę godziny odlotu. Rekompensata 250-600 EUR od linii lotniczej."
+      />
+      
+      <main className="min-h-screen bg-background">
+        {/* Header */}
+        <header className="border-b border-border bg-card">
+          <div className="container py-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Plane className="w-8 h-8 text-aviation-blue" />
+                <h1 className="text-2xl md:text-3xl font-bold">RekompensataLot.pl</h1>
+              </div>
+              <nav className="hidden md:flex gap-6">
+                <Link href="/anulowany-lot" className="text-sm hover:text-primary transition-colors">
+                  Anulowany Lot
+                </Link>
+                <Link href="/lot-przesuniety" className="text-sm hover:text-primary transition-colors">
+                  Lot Przesunięty
+                </Link>
+                <Link href="/odszkodowanie-za-lot" className="text-sm hover:text-primary transition-colors">
+                  Odszkodowanie
+                </Link>
+              </nav>
+            </div>
+          </div>
+        </header>
+
+        {/* Hero Section */}
+        <section className="aviation-gradient text-white py-20 md:py-28">
+          <div className="container">
+            <div className="max-w-3xl mx-auto text-center space-y-6">
+              <h2 className="text-4xl md:text-6xl font-bold leading-tight">
+                Odszkodowanie za Lot <br />
+                <span className="text-gold-accent">250-600 EUR</span>
+              </h2>
+              <p className="text-xl md:text-2xl text-white/90 leading-relaxed">
+                Anulowany lot, zmiana godziny odlotu lub lot przesunięty? 
+                Sprawdź, czy należy Ci się rekompensata od linii lotniczej.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                <Button size="lg" className="bg-white text-aviation-blue hover:bg-white/90 text-lg px-8 py-6">
+                  <a href="https://claimwinger.com" target="_blank" rel="noopener" className="flex items-center gap-2">
+                    Sprawdź swoją sprawę
+                  </a>
+                </Button>
+                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 text-lg px-8 py-6">
+                  <Link href="/odszkodowanie-za-lot">
+                    Dowiedz się więcej
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Situation Cards */}
+        <section className="py-16 md:py-24 bg-muted/30">
+          <div className="container">
+            <div className="text-center mb-12">
+              <h2 className="section-heading">Co się stało z Twoim lotem?</h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Wybierz swoją sytuację i dowiedz się, jakie masz prawa jako pasażer
+              </p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              {situationCards.map((card, index) => (
+                <Card key={index} className="hover:shadow-lg transition-shadow border-2 hover:border-primary/50">
+                  <CardHeader>
+                    <card.icon className={`w-12 h-12 mb-4 ${card.color}`} />
+                    <CardTitle className="text-xl">{card.title}</CardTitle>
+                    <CardDescription className="text-base">{card.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Link href={card.link}>
+                      <Button variant="outline" className="w-full">
+                        Czytaj więcej
+                      </Button>
+                    </Link>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Compensation Amounts */}
+        <section className="py-16 md:py-24">
+          <div className="container">
+            <div className="text-center mb-12">
+              <h2 className="section-heading">Ile pieniędzy możesz otrzymać?</h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Wysokość rekompensaty zależy od długości lotu
+              </p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              {compensationAmounts.map((item, index) => (
+                <Card key={index} className="text-center border-2">
+                  <CardHeader>
+                    <CardTitle className="text-2xl text-aviation-blue">{item.amount}</CardTitle>
+                    <CardDescription className="text-lg font-semibold">{item.distance}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground">Przykład: {item.example}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* How It Works */}
+        <section className="py-16 md:py-24 bg-muted/30">
+          <div className="container">
+            <div className="text-center mb-12">
+              <h2 className="section-heading">Jak to działa?</h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Prosty proces w 4 krokach
+              </p>
+            </div>
+            <div className="grid md:grid-cols-4 gap-8 max-w-5xl mx-auto">
+              {steps.map((item, index) => (
+                <div key={index} className="text-center space-y-4">
+                  <div className="w-16 h-16 rounded-full aviation-gradient text-white flex items-center justify-center text-2xl font-bold mx-auto">
+                    {item.step}
+                  </div>
+                  <h3 className="text-lg font-semibold">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+            <div className="text-center mt-12">
+              <Button size="lg" className="aviation-gradient text-white text-lg px-8 py-6">
+                <a href="https://claimwinger.com" target="_blank" rel="noopener">
+                  Rozpocznij procedurę odszkodowania
+                </a>
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        {/* Rights Section */}
+        <section className="py-16 md:py-24">
+          <div className="container">
+            <div className="max-w-3xl mx-auto">
+              <h2 className="section-heading text-center">Twoje prawa pasażera</h2>
+              <div className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Shield className="w-6 h-6 text-aviation-blue" />
+                      Rozporządzenie UE 261/2004
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="content-prose">
+                      Pasażerowie lotów w Unii Europejskiej mają prawo do rekompensaty w przypadku:
+                    </p>
+                    <ul className="space-y-2">
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                        <span>Anulowania lotu bez odpowiedniego powiadomienia</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                        <span>Zmiany godziny odlotu skutkującej znacznym opóźnieniem</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                        <span>Lotu przesunietego o więcej niż 3 godziny</span>
+                      </li>
+                    </ul>
+                    <p className="content-prose">
+                      Rekompensata wynosi od 250 do 600 EUR w zależności od długości lotu. 
+                      <a href="https://claimwinger.com" target="_blank" rel="noopener" className="text-aviation-blue hover:underline ml-1">
+                        Sprawdź, czy przysługuje Ci zwrot
+                      </a>.
+                    </p>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <FileText className="w-6 h-6 text-aviation-blue" />
+                      Dokumenty potrzebne do reklamacji
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-3">
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-5 h-5 text-aviation-blue mt-0.5 flex-shrink-0" />
+                        <span>Potwierdzenie rezerwacji z numerem lotu</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-5 h-5 text-aviation-blue mt-0.5 flex-shrink-0" />
+                        <span>Karta pokładowa (boarding pass)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-5 h-5 text-aviation-blue mt-0.5 flex-shrink-0" />
+                        <span>Potwierdzenie anulowania lub zmiany terminu od linii lotniczej</span>
+                      </li>
+                    </ul>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="py-16 md:py-24 aviation-gradient text-white">
+          <div className="container">
+            <div className="max-w-3xl mx-auto text-center space-y-6">
+              <h2 className="text-3xl md:text-5xl font-bold">
+                Gotowy, aby uzyskać pieniądze od linii lotniczej?
+              </h2>
+              <p className="text-xl text-white/90">
+                Proces jest prosty i bezpłatny. Sprawdź swoją sprawę w kilka minut.
+              </p>
+              <Button size="lg" className="bg-white text-aviation-blue hover:bg-white/90 text-lg px-8 py-6">
+                <a href="https://claimwinger.com" target="_blank" rel="noopener">
+                  Złóż wniosek o rekompensatę
+                </a>
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="border-t border-border py-12 bg-card">
+          <div className="container">
+            <div className="grid md:grid-cols-3 gap-8">
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <Plane className="w-6 h-6 text-aviation-blue" />
+                  <span className="font-bold text-lg">RekompensataLot.pl</span>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Portal informacyjny poświęcony prawom pasażerów lotniczych w Polsce.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold mb-4">Sytuacje</h3>
+                <ul className="space-y-2 text-sm">
+                  <li>
+                    <Link href="/anulowany-lot" className="text-muted-foreground hover:text-primary transition-colors">
+                      Anulowany lot
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/lot-przesuniety" className="text-muted-foreground hover:text-primary transition-colors">
+                      Lot przesunięty
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/zmiana-godziny-odlotu" className="text-muted-foreground hover:text-primary transition-colors">
+                      Zmiana godziny odlotu
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="font-semibold mb-4">Odszkodowania</h3>
+                <ul className="space-y-2 text-sm">
+                  <li>
+                    <Link href="/odszkodowanie-za-lot" className="text-muted-foreground hover:text-primary transition-colors">
+                      Odszkodowanie za lot
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/rekompensata-za-lot" className="text-muted-foreground hover:text-primary transition-colors">
+                      Rekompensata za lot
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/zwrot-za-lot" className="text-muted-foreground hover:text-primary transition-colors">
+                      Zwrot za lot
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className="mt-8 pt-8 border-t border-border text-center text-sm text-muted-foreground">
+              <p>© 2026 RekompensataLot.pl. Wszelkie prawa zastrzeżone.</p>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </>
+  );
 }

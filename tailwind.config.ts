@@ -44,6 +44,13 @@ const config: Config = {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
+        aviation: {
+          blue: "hsl(var(--aviation-blue))",
+          light: "hsl(var(--aviation-light))",
+        },
+        gold: {
+          accent: "hsl(var(--gold-accent))",
+        },
         chart: {
           "1": "hsl(var(--chart-1))",
           "2": "hsl(var(--chart-2))",
