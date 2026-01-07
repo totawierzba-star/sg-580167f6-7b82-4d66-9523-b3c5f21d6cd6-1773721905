@@ -1,17 +1,46 @@
 import React from "react";
 import { SEO } from "@/components/SEO";
+import { JsonLd, createOrganizationSchema, createArticleSchema, createFAQSchema } from "@/components/JsonLd";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plane, Euro, Clock, CheckCircle2, AlertCircle, Calendar } from "lucide-react";
 import Link from "next/link";
 
 export default function LotPrzesuniety() {
+  const organizationSchema = createOrganizationSchema();
+  
+  const articleSchema = createArticleSchema({
+    headline: "Lot Przesunięty - Zmiana Godziny Odlotu | Rekompensata",
+    description: "Linia lotnicza przesunęła Twój lot lub zmieniła godzinę odlotu? Sprawdź, czy należy Ci się rekompensata 250-600 EUR za lot przełożony lub zmieniony.",
+    url: "https://rekompensatalot.info/lot-przesuniety",
+    datePublished: "2026-01-07",
+    dateModified: "2026-01-07"
+  });
+
+  const faqSchema = createFAQSchema([
+    {
+      question: "Czy linia lotnicza może przesuwać lot bez mojej zgody?",
+      answer: "Tak, przewoźnik ma prawo do zmiany godziny odlotu z przyczyn operacyjnych. Jednak jeśli zmiana jest znacząca i wprowadzona późno, przysługuje Ci rekompensata finansowa."
+    },
+    {
+      question: "Ile dokładnie godzin przesunięcia daje prawo do rekompensaty?",
+      answer: "Kluczowe jest ostateczne opóźnienie przybycia do celu. Jeśli lot przesunięty powoduje, że docierasz 3 lub więcej godzin później niż pierwotnie planowano, możesz złożyć wniosek o rekompensatę."
+    },
+    {
+      question: "Czy rekompensata dotyczy też lotów przełożonych na inny dzień?",
+      answer: "Tak, jeśli lot przełożony na inny dzień powoduje znaczące opóźnienie w dotarciu do celu, masz takie samo prawo do rekompensaty. Zmiana daty przelotu często oznacza jeszcze większe niedogodności i tym bardziej uprawnia do otrzymania pieniędzy."
+    }
+  ]);
+
   return (
     <>
       <SEO
-        title="Lot Przesunięty - Zmiana Godziny Odlotu | Rekompensata | RekompensataLot.pl"
+        title="Lot Przesunięty - Zmiana Godziny Odlotu | Rekompensata | RekompensataLot.info"
         description="Linia lotnicza przesunęła Twój lot lub zmieniła godzinę odlotu? Sprawdź, czy należy Ci się rekompensata 250-600 EUR za lot przełożony lub zmieniony."
       />
+      <JsonLd data={organizationSchema} />
+      <JsonLd data={articleSchema} />
+      <JsonLd data={faqSchema} />
       
       <main className="min-h-screen bg-background">
         <header className="border-b border-border bg-card">

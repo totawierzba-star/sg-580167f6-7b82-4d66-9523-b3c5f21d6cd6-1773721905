@@ -50,13 +50,13 @@ export function createFAQSchema(questions: Array<{ question: string; answer: str
 }
 
 export function createArticleSchema({
-  title,
+  headline,
   description,
   datePublished,
   dateModified,
   url
 }: {
-  title: string;
+  headline: string;
   description: string;
   datePublished: string;
   dateModified: string;
@@ -65,7 +65,7 @@ export function createArticleSchema({
   return {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": title,
+    "headline": headline,
     "description": description,
     "datePublished": datePublished,
     "dateModified": dateModified,

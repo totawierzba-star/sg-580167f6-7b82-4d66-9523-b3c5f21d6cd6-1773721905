@@ -1,17 +1,46 @@
 import React from "react";
 import { SEO } from "@/components/SEO";
+import { JsonLd, createOrganizationSchema, createArticleSchema, createFAQSchema } from "@/components/JsonLd";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plane, Euro, AlertCircle, CheckCircle2, Clock, FileText } from "lucide-react";
 import Link from "next/link";
 
 export default function AnulowanyLot() {
+  const organizationSchema = createOrganizationSchema();
+  
+  const articleSchema = createArticleSchema({
+    headline: "Anulowany Lot - Jak Uzyskać Rekompensatę za Anulowanie Lotu",
+    description: "Linia lotnicza anulowała Twój lot? Dowiedz się, jakie masz prawa i jak otrzymać rekompensatę 250-600 EUR za anulowanie lotu. Poradnik krok po kroku.",
+    url: "https://rekompensatalot.info/anulowany-lot",
+    datePublished: "2026-01-07",
+    dateModified: "2026-01-07"
+  });
+
+  const faqSchema = createFAQSchema([
+    {
+      question: "Ile czasu mam na zgłoszenie reklamacji za anulowany lot?",
+      answer: "W Polsce masz do 3 lat od daty anulowania lotu na złożenie reklamacji. Jednak im szybciej zaczniesz procedurę, tym lepiej - dokumenty będą świeższe, a proces może przebiegać sprawniej."
+    },
+    {
+      question: "Czy mogę otrzymać rekompensatę jeśli linia zaproponowała mi alternatywny lot?",
+      answer: "Tak, w niektórych przypadkach. Jeśli alternatywny lot powoduje znaczne opóźnienie ponad 2-4 godziny w zależności od dystansu lub nie był zaproponowany wystarczająco wcześnie, nadal możesz uzyskać pieniądze od linii lotniczej."
+    },
+    {
+      question: "Czy rekompensata dotyczy lotów czarterowych?",
+      answer: "Tak, prawa pasażerów obowiązują również w przypadku lotów czarterowych. Jeśli Twój lot czarterowy został anulowany, masz takie same uprawnienia do rekompensaty jak w przypadku lotów regularnych."
+    }
+  ]);
+
   return (
     <>
       <SEO
-        title="Anulowany Lot - Jak Uzyskać Rekompensatę? | RekompensataLot.pl"
+        title="Anulowany Lot - Jak Uzyskać Rekompensatę? | RekompensataLot.info"
         description="Linia lotnicza anulowała Twój lot? Dowiedz się, jakie masz prawa i jak otrzymać rekompensatę 250-600 EUR za anulowanie lotu. Poradnik krok po kroku."
       />
+      <JsonLd data={organizationSchema} />
+      <JsonLd data={articleSchema} />
+      <JsonLd data={faqSchema} />
       
       <main className="min-h-screen bg-background">
         <header className="border-b border-border bg-card">

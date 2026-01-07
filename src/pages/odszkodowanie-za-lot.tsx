@@ -1,17 +1,50 @@
 import React from "react";
 import { SEO } from "@/components/SEO";
+import { JsonLd, createOrganizationSchema, createArticleSchema, createFAQSchema } from "@/components/JsonLd";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plane, Euro, Shield, FileText, CheckCircle2, AlertCircle, Clock } from "lucide-react";
 import Link from "next/link";
 
 export default function OdszkodowanieZaLot() {
+  const organizationSchema = createOrganizationSchema();
+  
+  const articleSchema = createArticleSchema({
+    headline: "Odszkodowanie za Lot - Jak Otrzymać Pieniądze od Linii Lotniczej",
+    description: "Kompletny przewodnik po odszkodowaniach za lot. Dowiedz się, jak otrzymać rekompensatę 250-600 EUR od linii lotniczej za anulowany lot lub zmianę terminu.",
+    url: "https://rekompensatalot.info/odszkodowanie-za-lot",
+    datePublished: "2026-01-07",
+    dateModified: "2026-01-07"
+  });
+
+  const faqSchema = createFAQSchema([
+    {
+      question: "Kiedy przysługuje odszkodowanie za lot?",
+      answer: "Odszkodowanie za lot przysługuje gdy linia lotnicza anulowała lot, przesunęła lot powodując znaczne opóźnienie, lub odmówiła wejścia na pokład z powodu overbookingu. Kwota wynosi od 250 do 600 EUR w zależności od długości trasy."
+    },
+    {
+      question: "Ile pieniędzy można otrzymać od linii lotniczej?",
+      answer: "Wysokość rekompensaty zależy od długości lotu: 250 EUR dla tras do 1500 km, 400 EUR dla tras 1500-3500 km, oraz 600 EUR dla tras powyżej 3500 km."
+    },
+    {
+      question: "Czy muszę płacić za pomoc w uzyskaniu odszkodowania?",
+      answer: "Możesz działać samodzielnie bez kosztów lub skorzystać z firm specjalizujących się w rekompensatach na zasadzie no win, no fee - płacisz prowizję tylko jeśli otrzymasz pieniądze."
+    },
+    {
+      question: "Jak długo trwa proces otrzymania rekompensaty?",
+      answer: "Czas oczekiwania zależy od linii lotniczej. Niektóre przewoźniki płacą w ciągu 4-6 tygodni, inne mogą przedłużać proces do kilku miesięcy."
+    }
+  ]);
+
   return (
     <>
       <SEO
-        title="Odszkodowanie za Lot - Jak Otrzymać Pieniądze od Linii Lotniczej | RekompensataLot.pl"
+        title="Odszkodowanie za Lot - Jak Otrzymać Pieniądze od Linii Lotniczej | RekompensataLot.info"
         description="Kompletny przewodnik po odszkodowaniach za lot. Dowiedz się, jak otrzymać rekompensatę 250-600 EUR od linii lotniczej za anulowany lot lub zmianę terminu."
       />
+      <JsonLd data={organizationSchema} />
+      <JsonLd data={articleSchema} />
+      <JsonLd data={faqSchema} />
       
       <main className="min-h-screen bg-background">
         <header className="border-b border-border bg-card">
