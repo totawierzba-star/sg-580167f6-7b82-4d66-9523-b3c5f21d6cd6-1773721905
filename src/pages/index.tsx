@@ -1,5 +1,6 @@
 import React from "react";
 import { SEO } from "@/components/SEO";
+import { JsonLd, createOrganizationSchema, createFAQSchema } from "@/components/JsonLd";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plane, Euro, Shield, Clock, FileText, CheckCircle2 } from "lucide-react";
@@ -43,12 +44,29 @@ export default function Home() {
     { step: "4", title: "Otrzymaj pieniądze", desc: "250-600 EUR na Twoje konto" }
   ];
 
+  const faqSchema = createFAQSchema([
+    {
+      question: "Kiedy mogę otrzymać rekompensatę za lot?",
+      answer: "Rekompensatę możesz otrzymać gdy lot został anulowany, przesunięty lub zmieniony z winy przewoźnika. Wysokość odszkodowania wynosi 250-600 EUR w zależności od odległości lotu."
+    },
+    {
+      question: "Ile czasu mam na zgłoszenie roszczenia?",
+      answer: "W Polsce masz 3 lata od daty lotu na zgłoszenie roszczenia o odszkodowanie. Nie zwlekaj jednak - im szybciej zgłosisz sprawę, tym szybciej otrzymasz pieniądze."
+    },
+    {
+      question: "Czy muszę płacić z góry za pomoc w dochodzeniu rekompensaty?",
+      answer: "Nie. Profesjonalne firmy zajmujące się roszczeniami pobierają prowizję dopiero po wygranej sprawie. Jeśli nie otrzymasz pieniędzy, nie płacisz nic."
+    }
+  ]);
+
   return (
     <>
       <SEO
-        title="RekompensataLot.pl - Odszkodowanie za Lot | Rekompensata za Przelot"
-        description="Sprawdź swoje prawa pasażera. Odszkodowanie za anulowany lot, lot przesunięty lub zmianę godziny odlotu. Rekompensata 250-600 EUR od linii lotniczej."
+        title="RekompensataLot.pl - Odszkodowania za Anulowane i Przesunięte Loty"
+        description="Dowiedz się, jak otrzymać odszkodowanie 250-600 EUR za anulowany, przesunięty lub zmieniony lot. Kompleksowy poradnik praw pasażera w Polsce."
       />
+      <JsonLd data={createOrganizationSchema()} />
+      <JsonLd data={faqSchema} />
       
       <main className="min-h-screen bg-background">
         {/* Header */}
