@@ -1,17 +1,41 @@
 import React from "react";
 import { SEO } from "@/components/SEO";
+import { JsonLd, createOrganizationSchema, createArticleSchema, createFAQSchema } from "@/components/JsonLd";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plane, Euro, FileCheck, CheckCircle2, ArrowRight, AlertCircle } from "lucide-react";
+import { Plane, Euro, TrendingUp, CheckCircle2, FileText, AlertCircle, FileCheck } from "lucide-react";
 import Link from "next/link";
 
 export default function ZwrotZaLot() {
+  const organizationSchema = createOrganizationSchema();
+  const articleSchema = createArticleSchema({
+    headline: "Zwrot za Lot – Jak Uzyskać Pieniądze od Linii Lotniczej",
+    description: "Przewodnik po procedurze otrzymania zwrotu za niewykorzystany lot oraz odszkodowania za zakłócenia. Poznaj swoje prawa.",
+    datePublished: "2026-01-07",
+    dateModified: "2026-01-07",
+    url: "https://rekompensatalot.info/zwrot-za-lot"
+  });
+  const faqSchema = createFAQSchema([
+    {
+      question: "Czym różni się zwrot od rekompensaty?",
+      answer: "Zwrot to oddanie pieniędzy za niewykorzystany bilet. Rekompensata to dodatkowe odszkodowanie (250-600 EUR) za niedogodności. W niektórych przypadkach możesz otrzymać jedno, drugie lub oba."
+    },
+    {
+      question: "Ile czasu mam na zgłoszenie zwrotu?",
+      answer: "W Polsce masz 3 lata od daty lotu na zgłoszenie roszczenia o zwrot kosztów biletu i rekompensatę finansową."
+    }
+  ]);
+
   return (
     <>
-      <SEO
-        title="Zwrot za Lot - Jak Odzyskać Pieniądze od Przewoźnika | RekompensataLot.pl"
-        description="Przewodnik po odzyskiwaniu pieniędzy od linii lotniczych. Dowiedz się, jak skutecznie otrzymać zwrot i rekompensatę za problemy z lotem."
+      <SEO 
+        title="Zwrot za Lot – Pieniądze od Linii Lotniczej | RekompensataLot.info"
+        description="Dowiedz się, jak skutecznie uzyskać zwrot za lot od przewoźnika. Procedura, terminy i kwoty odszkodowania – kompletny przewodnik."
+        url="https://rekompensatalot.info/zwrot-za-lot"
       />
+      <JsonLd data={organizationSchema} />
+      <JsonLd data={articleSchema} />
+      <JsonLd data={faqSchema} />
       
       <main className="min-h-screen bg-background">
         <header className="border-b border-border bg-card">

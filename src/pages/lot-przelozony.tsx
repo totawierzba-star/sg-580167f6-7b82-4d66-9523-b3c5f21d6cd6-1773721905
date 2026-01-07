@@ -1,17 +1,41 @@
 import React from "react";
 import { SEO } from "@/components/SEO";
+import { JsonLd, createOrganizationSchema, createArticleSchema, createFAQSchema } from "@/components/JsonLd";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plane, Calendar, Euro, AlertTriangle, CheckCircle2, Clock } from "lucide-react";
+import { Plane, Calendar, Euro, CheckCircle2, AlertCircle, Clock, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 
 export default function LotPrzelozony() {
+  const organizationSchema = createOrganizationSchema();
+  const articleSchema = createArticleSchema({
+    headline: "Lot Przełożony – Rekompensata i Prawa Pasażera",
+    description: "Co zrobić gdy przewoźnik przełożył Twój lot na inny termin? Sprawdź, czy przysługuje Ci odszkodowanie finansowe.",
+    datePublished: "2026-01-07",
+    dateModified: "2026-01-07",
+    url: "https://rekompensatalot.info/lot-przelozony"
+  });
+  const faqSchema = createFAQSchema([
+    {
+      question: "Czy za lot przełożony należy mi się rekompensata?",
+      answer: "Tak, jeśli przełożenie spowodowało znaczne opóźnienie w dotarciu do celu (2-4 godziny zależnie od dystansu), przysługuje Ci odszkodowanie od 250 do 600 EUR zgodnie z prawem UE."
+    },
+    {
+      question: "Jak szybko muszę zostać poinformowany o przełożeniu lotu?",
+      answer: "Jeśli poinformowano Cię mniej niż 14 dni przed odlotem i nie zaproponowano odpowiedniej alternatywy, masz prawo do rekompensaty finansowej."
+    }
+  ]);
+
   return (
     <>
-      <SEO
-        title="Lot Przełożony - Prawa Pasażera i Rekompensata | RekompensataLot.pl"
-        description="Przewoźnik przełożył lot na inny termin? Poznaj swoje prawa jako pasażer i dowiedz się, jak otrzymać odszkodowanie 250-600 EUR."
+      <SEO 
+        title="Lot Przełożony – Odszkodowanie do 600 EUR | RekompensataLot.info"
+        description="Przewoźnik przełożył Twój lot? Poznaj swoje prawa do rekompensaty finansowej i dowiedz się, jak skutecznie uzyskać pieniądze."
+        url="https://rekompensatalot.info/lot-przelozony"
       />
+      <JsonLd data={organizationSchema} />
+      <JsonLd data={articleSchema} />
+      <JsonLd data={faqSchema} />
       
       <main className="min-h-screen bg-background">
         <header className="border-b border-border bg-card">

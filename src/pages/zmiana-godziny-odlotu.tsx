@@ -1,17 +1,41 @@
 import React from "react";
 import { SEO } from "@/components/SEO";
+import { JsonLd, createOrganizationSchema, createArticleSchema, createFAQSchema } from "@/components/JsonLd";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plane, Clock, Euro, AlertTriangle, CheckCircle2, Calendar } from "lucide-react";
 import Link from "next/link";
 
 export default function ZmianaGodzinyOdlotu() {
+  const organizationSchema = createOrganizationSchema();
+  const articleSchema = createArticleSchema({
+    headline: "Zmiana Godziny Odlotu – Twoje Prawa i Rekompensata",
+    description: "Co zrobić gdy linia lotnicza zmienia godzinę odlotu? Poznaj swoje prawa do odszkodowania i procedurę dochodzenia roszczeń.",
+    datePublished: "2026-01-07",
+    dateModified: "2026-01-07",
+    url: "https://rekompensatalot.info/zmiana-godziny-odlotu"
+  });
+  const faqSchema = createFAQSchema([
+    {
+      question: "Czy za zmianę godziny odlotu należy mi się rekompensata?",
+      answer: "Tak, jeśli zmiana spowodowała znaczne opóźnienie w dotarciu do celu (2+ godziny dla lotów krótkich, 3+ dla średnich, 4+ dla długich), przysługuje Ci odszkodowanie od 250 do 600 EUR."
+    },
+    {
+      question: "Jak duża zmiana godziny uprawnia do odszkodowania?",
+      answer: "Kluczowe jest opóźnienie w dotarciu do miejsca docelowego, nie sama zmiana godziny. Jeśli z powodu zmiany dotrzesz znacznie później niż pierwotnie planowano, masz prawo do rekompensaty."
+    }
+  ]);
+
   return (
     <>
-      <SEO
-        title="Zmiana Godziny Odlotu - Twoje Prawa i Rekompensata | RekompensataLot.pl"
-        description="Linia lotnicza zmieniła godzinę odlotu? Dowiedz się, kiedy przysługuje Ci odszkodowanie 250-600 EUR i jak je uzyskać."
+      <SEO 
+        title="Zmiana Godziny Odlotu – Odszkodowanie do 600 EUR | RekompensataLot.info"
+        description="Linia lotnicza zmieniła godzinę Twojego lotu? Sprawdź, czy przysługuje Ci rekompensata finansowa. Poznaj swoje prawa pasażera."
+        url="https://rekompensatalot.info/zmiana-godziny-odlotu"
       />
+      <JsonLd data={organizationSchema} />
+      <JsonLd data={articleSchema} />
+      <JsonLd data={faqSchema} />
       
       <main className="min-h-screen bg-background">
         <header className="border-b border-border bg-card">
