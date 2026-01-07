@@ -1,0 +1,10 @@
+# robots.txt for RekompensataLot.pl
+
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://rekompensatalot.pl/sitemap.xml
+
+# Crawl-delay (optional, for slower crawlers)
+Crawl-delay: 1
