@@ -8,6 +8,16 @@ export default function Document() {
       <Head>
         <SEOElements />
         
+        {/* Google Tag Manager */}
+        <script dangerouslySetInnerHTML={{
+          __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TB87PNTV');`
+        }} />
+        {/* End Google Tag Manager */}
+        
         {/* DNS Prefetch for external resources */}
         <link rel="dns-prefetch" href="https://claimwinger.com" />
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
@@ -38,6 +48,17 @@ export default function Document() {
           "min-h-screen w-full scroll-smooth bg-background text-foreground antialiased"
         )}
       >
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe 
+            src="https://www.googletagmanager.com/ns.html?id=GTM-TB87PNTV"
+            height="0" 
+            width="0" 
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
+        {/* End Google Tag Manager (noscript) */}
+        
         <Main />
         <NextScript />
 
