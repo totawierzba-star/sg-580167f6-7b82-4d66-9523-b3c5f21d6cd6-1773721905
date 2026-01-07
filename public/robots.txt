@@ -1,10 +1,15 @@
-# robots.txt for RekompensataLot.pl
+# robots.txt for RekompensataLot.info
 
 User-agent: *
 Allow: /
 
+# Block unnecessary paths
+Disallow: /api/
+Disallow: /_next/
+Disallow: /fonts/
+
 # Sitemaps
-Sitemap: https://rekompensatalot.pl/sitemap.xml
+Sitemap: https://rekompensatalot.info/sitemap.xml
 
 # Crawl-delay (optional, for slower crawlers)
 Crawl-delay: 1

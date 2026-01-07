@@ -59,13 +59,45 @@ export default function Home() {
     }
   ]);
 
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "RekompensataLot.info",
+    "url": "https://rekompensatalot.info",
+    "description": "Portal informacyjny o odszkodowaniach za anulowane, przesunięte i zmienione loty. Dowiedz się jak otrzymać 250-600 EUR rekompensaty od linii lotniczej.",
+    "inLanguage": "pl-PL",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://rekompensatalot.info/?s={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Strona główna",
+        "item": "https://rekompensatalot.info"
+      }
+    ]
+  };
+
   return (
     <>
       <SEO
-        title="RekompensataLot.pl - Odszkodowania za Anulowane i Przesunięte Loty"
+        title="RekompensataLot.info - Odszkodowania za Anulowane i Przesunięte Loty"
         description="Dowiedz się, jak otrzymać odszkodowanie 250-600 EUR za anulowany, przesunięty lub zmieniony lot. Kompleksowy poradnik praw pasażera w Polsce."
       />
       <JsonLd data={createOrganizationSchema()} />
+      <JsonLd data={websiteSchema} />
+      <JsonLd data={breadcrumbSchema} />
       <JsonLd data={faqSchema} />
       
       <main className="min-h-screen bg-background">

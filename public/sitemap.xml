@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   
   <!-- Homepage -->
   <url>
-    <loc>https://rekompensatalot.pl/</loc>
+    <loc>https://rekompensatalot.info/</loc>
     <lastmod>2026-01-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -11,21 +13,21 @@
   
   <!-- Cluster 1: Anulowanie -->
   <url>
-    <loc>https://rekompensatalot.pl/anulowany-lot</loc>
+    <loc>https://rekompensatalot.info/anulowany-lot</loc>
     <lastmod>2026-01-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   
   <url>
-    <loc>https://rekompensatalot.pl/anulowanie-lotu</loc>
+    <loc>https://rekompensatalot.info/anulowanie-lotu</loc>
     <lastmod>2026-01-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   
   <url>
-    <loc>https://rekompensatalot.pl/lot-anulowany</loc>
+    <loc>https://rekompensatalot.info/lot-anulowany</loc>
     <lastmod>2026-01-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -33,21 +35,21 @@
   
   <!-- Cluster 2: Zmiana/Przesunięcie -->
   <url>
-    <loc>https://rekompensatalot.pl/lot-przesuniety</loc>
+    <loc>https://rekompensatalot.info/lot-przesuniety</loc>
     <lastmod>2026-01-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   
   <url>
-    <loc>https://rekompensatalot.pl/zmiana-godziny-odlotu</loc>
+    <loc>https://rekompensatalot.info/zmiana-godziny-odlotu</loc>
     <lastmod>2026-01-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   
   <url>
-    <loc>https://rekompensatalot.pl/lot-przelozony</loc>
+    <loc>https://rekompensatalot.info/lot-przelozony</loc>
     <lastmod>2026-01-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -55,21 +57,21 @@
   
   <!-- Cluster 3: Odszkodowania -->
   <url>
-    <loc>https://rekompensatalot.pl/odszkodowanie-za-lot</loc>
+    <loc>https://rekompensatalot.info/odszkodowanie-za-lot</loc>
     <lastmod>2026-01-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   
   <url>
-    <loc>https://rekompensatalot.pl/rekompensata-za-lot</loc>
+    <loc>https://rekompensatalot.info/rekompensata-za-lot</loc>
     <lastmod>2026-01-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   
   <url>
-    <loc>https://rekompensatalot.pl/zwrot-za-lot</loc>
+    <loc>https://rekompensatalot.info/zwrot-za-lot</loc>
     <lastmod>2026-01-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
