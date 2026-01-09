@@ -1,6 +1,7 @@
 import React from "react";
 import { SEO } from "@/components/SEO";
 import { JsonLd, createOrganizationSchema, createFAQSchema } from "@/components/JsonLd";
+import { MobileMenu } from "@/components/MobileMenu";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plane, Euro, Shield, Clock, FileText, CheckCircle2 } from "lucide-react";
@@ -107,19 +108,26 @@ export default function Home() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Plane className="w-8 h-8 text-aviation-blue" />
-                <h1 className="text-2xl md:text-3xl font-bold">RekompensataLot.pl</h1>
+                <h1 className="text-2xl md:text-3xl font-bold">RekompensataLot.info</h1>
               </div>
               <nav className="hidden md:flex gap-6">
-                <Link href="/anulowany-lot" className="text-sm hover:text-primary transition-colors">
+                <Link href="/anulowany-lot" className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
                   Anulowany Lot
                 </Link>
-                <Link href="/lot-przesuniety" className="text-sm hover:text-primary transition-colors">
+                <Link href="/lot-przesuniety" className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
                   Lot Przesunięty
                 </Link>
-                <Link href="/odszkodowanie-za-lot" className="text-sm hover:text-primary transition-colors">
+                <Link href="/odszkodowanie-za-lot" className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
                   Odszkodowanie
                 </Link>
+                <Link href="/firmy-odszkodowawcze" className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
+                  Firmy Odszkodowawcze
+                </Link>
+                <Link href="/porownanie-firm-odszkodowawczych" className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
+                  Porównanie Firm
+                </Link>
               </nav>
+              <MobileMenu />
             </div>
           </div>
         </header>
@@ -330,11 +338,11 @@ export default function Home() {
           <div className="container">
             <div className="grid md:grid-cols-3 gap-8">
               <div>
-                <div className="flex items-center gap-2 mb-4">
+                <div className="flex items-center gap-2 justify-center mb-4">
                   <Plane className="w-6 h-6 text-aviation-blue" />
-                  <span className="font-bold text-lg">RekompensataLot.pl</span>
+                  <span className="font-bold text-lg">RekompensataLot.info</span>
                 </div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground mb-6">
                   Portal informacyjny poświęcony prawom pasażerów lotniczych w Polsce.
                 </p>
               </div>
@@ -378,9 +386,19 @@ export default function Home() {
                   </li>
                 </ul>
               </div>
+              <div>
+                <h3 className="font-semibold mb-4">Poradniki</h3>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li><Link href="/odszkodowanie-za-lot" className="hover:text-foreground transition-colors">Odszkodowanie za lot</Link></li>
+                  <li><Link href="/rekompensata-za-lot" className="hover:text-foreground transition-colors">Rekompensata za lot</Link></li>
+                  <li><Link href="/zwrot-za-lot" className="hover:text-foreground transition-colors">Zwrot za lot</Link></li>
+                  <li><Link href="/firmy-odszkodowawcze" className="hover:text-foreground transition-colors">Firmy odszkodowawcze</Link></li>
+                  <li><Link href="/porownanie-firm-odszkodowawczych" className="hover:text-foreground transition-colors">Porównanie firm</Link></li>
+                </ul>
+              </div>
             </div>
-            <div className="mt-8 pt-8 border-t border-border text-center text-sm text-muted-foreground">
-              <p>© 2026 RekompensataLot.pl. Wszelkie prawa zastrzeżone.</p>
+            <div className="mt-6 pt-6 border-t border-border text-sm text-muted-foreground">
+              <p>© 2026 RekompensataLot.info. Wszelkie prawa zastrzeżone.</p>
             </div>
           </div>
         </footer>
