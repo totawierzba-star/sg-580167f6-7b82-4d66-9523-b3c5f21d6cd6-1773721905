@@ -110,7 +110,7 @@ export default function Home() {
                 <Plane className="w-8 h-8 text-aviation-blue" />
                 <h1 className="text-2xl md:text-3xl font-bold">RekompensataLot.info</h1>
               </div>
-              <nav className="hidden md:flex gap-6">
+              <nav className="hidden lg:flex gap-6">
                 <Link href="/anulowany-lot" className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
                   Anulowany Lot
                 </Link>
