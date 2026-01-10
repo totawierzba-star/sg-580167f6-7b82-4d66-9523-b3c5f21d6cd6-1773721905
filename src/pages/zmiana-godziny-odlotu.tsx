@@ -3,8 +3,14 @@ import { SEO } from "@/components/SEO";
 import { JsonLd, createArticleSchema, createFAQSchema, createBreadcrumbSchema, createOrganizationSchema } from "@/components/JsonLd";
 import { MobileMenu } from "@/components/MobileMenu";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plane, Clock, Euro, AlertTriangle, CheckCircle2, Calendar } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Plane, Euro, Shield, Clock, FileText, CheckCircle2, AlertCircle, ChevronDown, Calendar, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 
 export default function ZmianaGodzinyOdlotu() {
@@ -42,26 +48,101 @@ export default function ZmianaGodzinyOdlotu() {
         <header className="border-b border-border bg-card">
           <div className="container py-4">
             <div className="flex items-center justify-between">
-              <Link href="/" className="flex items-center gap-2">
+              <div className="flex items-center gap-2">
                 <Plane className="w-8 h-8 text-aviation-blue" />
                 <h1 className="text-2xl md:text-3xl font-bold">RekompensataLot.info</h1>
-              </Link>
-              <nav className="hidden md:flex gap-6">
-                <Link href="/anulowany-lot" className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
-                  Anulowany Lot
-                </Link>
-                <Link href="/lot-przesuniety" className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
-                  Lot Przesunięty
-                </Link>
-                <Link href="/odszkodowanie-za-lot" className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
-                  Odszkodowanie
-                </Link>
-                <Link href="/firmy-odszkodowawcze" className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
-                  Firmy Odszkodowawcze
-                </Link>
-                <Link href="/porownanie-firm-odszkodowawczych" className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap">
-                  Porównanie Firm
-                </Link>
+              </div>
+              <nav className="hidden md:flex gap-6 items-center">
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+                    Anulowanie
+                    <ChevronDown className="w-4 h-4" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    <DropdownMenuItem asChild>
+                      <Link href="/anulowany-lot" className="cursor-pointer">
+                        Anulowany Lot
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/anulowanie-lotu" className="cursor-pointer">
+                        Anulowanie Lotu
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/lot-anulowany" className="cursor-pointer">
+                        Lot Anulowany
+                      </Link>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+                    Przesunięcie
+                    <ChevronDown className="w-4 h-4" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    <DropdownMenuItem asChild>
+                      <Link href="/lot-przesuniety" className="cursor-pointer">
+                        Lot Przesunięty
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/zmiana-godziny-odlotu" className="cursor-pointer">
+                        Zmiana Godziny Odlotu
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/lot-przelozony" className="cursor-pointer">
+                        Lot Przełożony
+                      </Link>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+                    Odszkodowania
+                    <ChevronDown className="w-4 h-4" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    <DropdownMenuItem asChild>
+                      <Link href="/odszkodowanie-za-lot" className="cursor-pointer">
+                        Odszkodowanie za Lot
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/rekompensata-za-lot" className="cursor-pointer">
+                        Rekompensata za Lot
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/zwrot-za-lot" className="cursor-pointer">
+                        Zwrot za Lot
+                      </Link>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+                    Firmy
+                    <ChevronDown className="w-4 h-4" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    <DropdownMenuItem asChild>
+                      <Link href="/firmy-odszkodowawcze" className="cursor-pointer">
+                        Firmy Odszkodowawcze
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/porownanie-firm-odszkodowawczych" className="cursor-pointer">
+                        Porównanie Firm
+                      </Link>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </nav>
               <MobileMenu />
             </div>

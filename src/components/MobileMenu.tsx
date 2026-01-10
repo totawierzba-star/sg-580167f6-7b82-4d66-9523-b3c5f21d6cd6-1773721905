@@ -15,7 +15,7 @@ export function MobileMenu() {
   ];
 
   return (
-    <div className="lg:hidden">
+    <div className="md:hidden">
       <Button
         variant="ghost"
         size="icon"
