@@ -49,39 +49,51 @@ export function createFAQSchema(questions: Array<{ question: string; answer: str
   };
 }
 
-export function createArticleSchema({
-  headline,
-  description,
-  datePublished,
-  dateModified,
-  url
-}: {
+interface ArticleSchemaProps {
   headline: string;
   description: string;
+  image?: string;
   datePublished: string;
   dateModified: string;
   url: string;
-}) {
+  author?: {
+    "@type": string;
+    name: string;
+    jobTitle?: string;
+    url?: string;
+  };
+}
+
+export function createArticleSchema({
+  headline,
+  description,
+  image,
+  datePublished,
+  dateModified,
+  url,
+  author
+}: ArticleSchemaProps) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": headline,
     "description": description,
+    "image": image || "https://rekompensatalot.info/og-image.png",
     "datePublished": datePublished,
     "dateModified": dateModified,
-    "author": {
+    "url": url,
+    "author": author || {
       "@type": "Organization",
-      "name": "RekompensataLot.pl"
+      "name": "RekompensataLot.info"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "RekompensataLot.pl",
+      "name": "RekompensataLot.info",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://rekompensatalot.pl/og-image.png"
+        "url": "https://rekompensatalot.info/logo.png"
       }
-    },
-    "url": url
+    }
   };
 }
 

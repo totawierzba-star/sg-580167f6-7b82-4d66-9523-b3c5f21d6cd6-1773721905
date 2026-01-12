@@ -144,6 +144,11 @@ export default function FirmyOdszkodowawcze() {
                         Zwrot za Lot
                       </Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/paraliz-lotniska-amsterdam" className="cursor-pointer">
+                        Paraliż Amsterdam
+                      </Link>
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
 
@@ -161,6 +166,11 @@ export default function FirmyOdszkodowawcze() {
                     <DropdownMenuItem asChild>
                       <Link href="/porownanie-firm-odszkodowawczych" className="cursor-pointer">
                         Porównanie Firm
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/dlaczego-linie-odrzucaja-wnioski" className="cursor-pointer">
+                        Dlaczego Linie Odrzucają Wnioski
                       </Link>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -354,27 +364,27 @@ export default function FirmyOdszkodowawcze() {
                     </Card>
                   </Link>
 
-                  <Link href="/odszkodowanie-za-lot" className="group">
+                  <Link href="/dlaczego-linie-odrzucaja-wnioski" className="group">
                     <Card className="h-full transition-all hover:shadow-lg hover:border-primary">
                       <CardHeader>
                         <CardTitle className="group-hover:text-primary transition-colors">
-                          Odszkodowanie za lot
+                          Dlaczego linie odrzucają wnioski
                         </CardTitle>
                         <CardDescription>
-                          Kompleksowy przewodnik po odszkodowaniach lotniczych
+                          Poznaj powody automatycznych odmów i jak je skutecznie wygrać
                         </CardDescription>
                       </CardHeader>
                     </Card>
                   </Link>
 
-                  <Link href="/anulowany-lot" className="group">
+                  <Link href="/paraliz-lotniska-amsterdam" className="group">
                     <Card className="h-full transition-all hover:shadow-lg hover:border-primary">
                       <CardHeader>
                         <CardTitle className="group-hover:text-primary transition-colors">
-                          Anulowany lot
+                          Paraliż Lotniska Amsterdam
                         </CardTitle>
                         <CardDescription>
-                          Co zrobić gdy linia lotnicza anuluje Twój lot
+                          Chaos na Schiphol - prawa pasażerów i rekompensaty
                         </CardDescription>
                       </CardHeader>
                     </Card>

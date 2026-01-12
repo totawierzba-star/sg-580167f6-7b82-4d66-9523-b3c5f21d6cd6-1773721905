@@ -131,6 +131,11 @@ export default function OdszkodowanieZaLot() {
                         Zwrot za Lot
                       </Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/paraliz-lotniska-amsterdam" className="cursor-pointer">
+                        Paraliż Amsterdam
+                      </Link>
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
 
@@ -148,6 +153,11 @@ export default function OdszkodowanieZaLot() {
                     <DropdownMenuItem asChild>
                       <Link href="/porownanie-firm-odszkodowawczych" className="cursor-pointer">
                         Porównanie Firm
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/dlaczego-linie-odrzucaja-wnioski" className="cursor-pointer">
+                        Dlaczego Linie Odrzucają Wnioski
                       </Link>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -617,14 +627,14 @@ export default function OdszkodowanieZaLot() {
                     </Card>
                   </Link>
 
-                  <Link href="/zwrot-za-lot">
+                  <Link href="/paraliz-lotniska-amsterdam">
                     <Card className="hover:shadow-lg transition-shadow h-full border-2 hover:border-aviation-blue/50">
                       <CardHeader>
-                        <CardTitle className="text-lg">Zwrot za Lot</CardTitle>
+                        <CardTitle className="text-lg">Paraliż Lotniska Amsterdam</CardTitle>
                       </CardHeader>
                       <CardContent>
                         <p className="text-sm text-muted-foreground">
-                          Jak skutecznie uzyskać pieniądze od linii lotniczej krok po kroku.
+                          Chaos na lotnisku Schiphol - poznaj swoje prawa i możliwości.
                         </p>
                       </CardContent>
                     </Card>

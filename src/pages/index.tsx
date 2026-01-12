@@ -186,6 +186,11 @@ export default function Home() {
                         Zwrot za Lot
                       </Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/paraliz-lotniska-amsterdam" className="cursor-pointer">
+                        Paraliż Amsterdam
+                      </Link>
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
 
@@ -203,6 +208,11 @@ export default function Home() {
                     <DropdownMenuItem asChild>
                       <Link href="/porownanie-firm-odszkodowawczych" className="cursor-pointer">
                         Porównanie Firm
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/dlaczego-linie-odrzucaja-wnioski" className="cursor-pointer">
+                        Dlaczego Linie Odrzucają Wnioski
                       </Link>
                     </DropdownMenuItem>
                   </DropdownMenuContent>

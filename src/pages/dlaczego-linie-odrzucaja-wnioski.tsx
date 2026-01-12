@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plane, AlertTriangle, CheckCircle2, XCircle, FileText, Scale, ChevronDown } from "lucide-react";
+import { Plane, AlertTriangle, CheckCircle2, XCircle, FileText, Scale, ChevronDown, Euro, Shield } from "lucide-react";
 import Link from "next/link";
 
 export default function DlaczegLinieOdrzucajaWnioski() {
@@ -109,6 +109,11 @@ export default function DlaczegLinieOdrzucajaWnioski() {
                     <DropdownMenuItem asChild>
                       <Link href="/zwrot-za-lot" className="cursor-pointer">
                         Zwrot za Lot
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/paraliz-lotniska-amsterdam" className="cursor-pointer">
+                        Paraliż Amsterdam
                       </Link>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -409,62 +414,161 @@ export default function DlaczegLinieOdrzucajaWnioski() {
                 </div>
               </div>
 
-              <Card className="bg-aviation-light border-0">
-                <CardContent className="p-8">
-                  <div className="text-center space-y-4">
-                    <FileText className="w-12 h-12 text-aviation-blue mx-auto" />
-                    <h3 className="text-2xl font-bold">Nie Daj Się Zniechęcić Pierwszej Odmowie</h3>
-                    <p className="content-prose">
-                      Odmowa od linii lotniczej to często tylko automatyczna odpowiedź systemu. 
-                      Sprawdź, czy Twoja sprawa nie należy do tych, które można skutecznie wygrać 
-                      z pomocą specjalistów.
+              <Card className="bg-gradient-to-br from-aviation-light to-blue-50 dark:from-aviation-light/20 dark:to-blue-950/20 border-0">
+                <CardContent className="p-8 md:p-12">
+                  <div className="text-center space-y-6">
+                    <div className="w-16 h-16 rounded-full aviation-gradient text-white flex items-center justify-center mx-auto">
+                      <FileText className="w-8 h-8" />
+                    </div>
+                    <h3 className="text-2xl md:text-3xl font-bold">
+                      Twoja sprawa została odrzucona?
+                    </h3>
+                    <p className="text-lg md:text-xl content-prose max-w-2xl mx-auto">
+                      To nie koniec drogi. <a href="https://claimwinger.com/pl" target="_blank" rel="noopener" className="text-aviation-blue hover:underline font-semibold">Specjaliści ClaimWinger</a> zajmują 
+                      się właśnie takimi przypadkami — sprawdzają każdą odmowę i wygrywają 
+                      sprawy, które linie lotnicze próbowały zamknąć.
                     </p>
-                    <Button size="lg" className="aviation-gradient text-white">
-                      <a href="https://claimwinger.com/pl" target="_blank" rel="noopener">
-                        Sprawdź swoją sprawę ponownie
-                      </a>
-                    </Button>
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                      <Button size="lg" className="aviation-gradient text-white text-lg px-8 py-6">
+                        <a href="https://claimwinger.com/pl" target="_blank" rel="noopener">
+                          Sprawdź swoją sprawę teraz
+                        </a>
+                      </Button>
+                      <Button size="lg" variant="outline" className="border-2 border-aviation-blue text-aviation-blue hover:bg-aviation-blue hover:text-white text-lg px-8 py-6">
+                        <Link href="/odszkodowanie-za-lot">
+                          Dowiedz się więcej o prawach pasażera
+                        </Link>
+                      </Button>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
 
               <div>
+                <h2 className="section-heading">Najczęstsze Pytania</h2>
+                <div className="space-y-4">
+                  <Card className="border-2 border-border hover:border-aviation-blue/50 transition-colors">
+                    <CardHeader>
+                      <CardTitle className="text-lg flex items-start gap-3">
+                        <div className="w-8 h-8 rounded-full bg-aviation-blue/10 flex items-center justify-center flex-shrink-0 mt-1">
+                          <span className="text-aviation-blue font-bold">?</span>
+                        </div>
+                        <span>Czy mogę ponownie złożyć wniosek, jeśli linia odrzuciła moje roszczenie?</span>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm leading-relaxed">
+                        TAK. Odmowa linii lotniczej nie jest ostateczna. Możesz ponownie wystąpić 
+                        z roszczeniem, przedstawiając dodatkowe dowody lub korzystając z pomocy 
+                        wyspecjalizowanej firmy, która lepiej udokumentuje sprawę i zna strategie 
+                        negocjacyjne.
+                      </p>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-2 border-border hover:border-aviation-blue/50 transition-colors">
+                    <CardHeader>
+                      <CardTitle className="text-lg flex items-start gap-3">
+                        <div className="w-8 h-8 rounded-full bg-aviation-blue/10 flex items-center justify-center flex-shrink-0 mt-1">
+                          <span className="text-aviation-blue font-bold">?</span>
+                        </div>
+                        <span>Ile czasu mam na dochodzenie odszkodowania?</span>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm leading-relaxed">
+                        W Polsce masz 3 lata od daty zdarzenia. Nawet jeśli linia odrzuciła Twój 
+                        wniosek rok temu, nadal możesz działać. Nie trać czasu – im szybciej 
+                        zaczniesz, tym szybciej otrzymasz <Link href="/zwrot-za-lot" className="text-aviation-blue hover:underline font-semibold">zwrot pieniędzy</Link>.
+                      </p>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-2 border-border hover:border-aviation-blue/50 transition-colors">
+                    <CardHeader>
+                      <CardTitle className="text-lg flex items-start gap-3">
+                        <div className="w-8 h-8 rounded-full bg-aviation-blue/10 flex items-center justify-center flex-shrink-0 mt-1">
+                          <span className="text-aviation-blue font-bold">?</span>
+                        </div>
+                        <span>Czy muszę płacić z góry za pomoc w dochodzeniu roszczenia?</span>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm leading-relaxed">
+                        NIE. Firmy takie jak <a href="https://claimwinger.com/pl" target="_blank" rel="noopener" className="text-aviation-blue hover:underline font-semibold">ClaimWinger</a> działają 
+                        na zasadzie "no win, no fee" – płacisz prowizję tylko wtedy, gdy otrzymasz 
+                        pieniądze. Jeśli sprawa się nie powiedzie, nic nie tracisz.
+                      </p>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-2 border-border hover:border-aviation-blue/50 transition-colors">
+                    <CardHeader>
+                      <CardTitle className="text-lg flex items-start gap-3">
+                        <div className="w-8 h-8 rounded-full bg-aviation-blue/10 flex items-center justify-center flex-shrink-0 mt-1">
+                          <span className="text-aviation-blue font-bold">?</span>
+                        </div>
+                        <span>Co jeśli linia twierdzi, że to były "nadzwyczajne okoliczności"?</span>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm leading-relaxed">
+                        To najczęstsza wymówka linii lotniczych. Jednak większość przypadków 
+                        technicznych usterek, braków załogi czy opóźnień rotacji samolotu NIE 
+                        jest nadzwyczajnymi okolicznościami według <a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32004R0261" target="_blank" rel="nofollow noopener" className="text-aviation-blue hover:underline">rozporządzenia WE 261/2004</a>. 
+                        Wyspecjalizowana firma wie, jak to udowodnić.
+                      </p>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+
+              <div>
                 <h2 className="section-heading">Powiązane Artykuły</h2>
-                <div className="grid md:grid-cols-3 gap-4">
+                <div className="grid md:grid-cols-3 gap-6">
                   <Link href="/anulowany-lot">
-                    <Card className="hover:shadow-lg transition-shadow h-full border-2 hover:border-aviation-blue/50">
+                    <Card className="h-full border-2 hover:border-aviation-blue/50 hover:shadow-xl transition-all hover:-translate-y-1">
                       <CardHeader>
+                        <div className="w-12 h-12 rounded-full bg-aviation-blue/10 flex items-center justify-center mb-4">
+                          <Plane className="w-6 h-6 text-aviation-blue" />
+                        </div>
                         <CardTitle className="text-lg">Anulowany Lot</CardTitle>
                       </CardHeader>
                       <CardContent>
                         <p className="text-sm text-muted-foreground">
-                          Co zrobić gdy linia anulowała lot i jak uzyskać rekompensatę
+                          Kompleksowy przewodnik po prawach pasażera w przypadku anulowania lotu
                         </p>
                       </CardContent>
                     </Card>
                   </Link>
 
                   <Link href="/odszkodowanie-za-lot">
-                    <Card className="hover:shadow-lg transition-shadow h-full border-2 hover:border-aviation-blue/50">
+                    <Card className="h-full border-2 hover:border-aviation-blue/50 hover:shadow-xl transition-all hover:-translate-y-1">
                       <CardHeader>
+                        <div className="w-12 h-12 rounded-full bg-gold-accent/10 flex items-center justify-center mb-4">
+                          <Euro className="w-6 h-6 text-gold-accent" />
+                        </div>
                         <CardTitle className="text-lg">Odszkodowanie za Lot</CardTitle>
                       </CardHeader>
                       <CardContent>
                         <p className="text-sm text-muted-foreground">
-                          Kompleksowy przewodnik po prawach pasażera i procedurach
+                          Wszystko o odszkodowaniach: kwoty, procedury i Twoje prawa
                         </p>
                       </CardContent>
                     </Card>
                   </Link>
 
-                  <Link href="/firmy-odszkodowawcze">
-                    <Card className="hover:shadow-lg transition-shadow h-full border-2 hover:border-aviation-blue/50">
+                  <Link href="/paraliz-lotniska-amsterdam">
+                    <Card className="h-full border-2 hover:border-aviation-blue/50 hover:shadow-xl transition-all hover:-translate-y-1">
                       <CardHeader>
-                        <CardTitle className="text-lg">Firmy Odszkodowawcze</CardTitle>
+                        <div className="w-12 h-12 rounded-full bg-aviation-blue/10 flex items-center justify-center mb-4">
+                          <AlertTriangle className="w-6 h-6 text-amber-600" />
+                        </div>
+                        <CardTitle className="text-lg">Paraliż Amsterdam</CardTitle>
                       </CardHeader>
                       <CardContent>
                         <p className="text-sm text-muted-foreground">
-                          Jak wybrać najlepszą firmę do odzyskania pieniędzy
+                          Chaos na Schiphol - Twoje prawa jako pasażera
                         </p>
                       </CardContent>
                     </Card>

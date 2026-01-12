@@ -134,6 +134,11 @@ export default function PorownanieFirmOdszkodowawczych() {
                         Zwrot za Lot
                       </Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/paraliz-lotniska-amsterdam" className="cursor-pointer">
+                        Paraliż Amsterdam
+                      </Link>
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
 
@@ -151,6 +156,11 @@ export default function PorownanieFirmOdszkodowawczych() {
                     <DropdownMenuItem asChild>
                       <Link href="/porownanie-firm-odszkodowawczych" className="cursor-pointer">
                         Porównanie Firm
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/dlaczego-linie-odrzucaja-wnioski" className="cursor-pointer">
+                        Dlaczego Linie Odrzucają Wnioski
                       </Link>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -558,6 +568,19 @@ export default function PorownanieFirmOdszkodowawczych() {
                     </Card>
                   </Link>
 
+                  <Link href="/dlaczego-linie-odrzucaja-wnioski" className="group">
+                    <Card className="h-full transition-all hover:shadow-lg hover:border-primary">
+                      <CardHeader>
+                        <CardTitle className="group-hover:text-primary transition-colors">
+                          Dlaczego linie odrzucają wnioski
+                        </CardTitle>
+                        <CardDescription>
+                          Poznaj powody automatycznych odmów linii lotniczych
+                        </CardDescription>
+                      </CardHeader>
+                    </Card>
+                  </Link>
+
                   <Link href="/odszkodowanie-za-lot" className="group">
                     <Card className="h-full transition-all hover:shadow-lg hover:border-primary">
                       <CardHeader>
@@ -566,19 +589,6 @@ export default function PorownanieFirmOdszkodowawczych() {
                         </CardTitle>
                         <CardDescription>
                           Kompleksowy przewodnik po odszkodowaniach lotniczych
-                        </CardDescription>
-                      </CardHeader>
-                    </Card>
-                  </Link>
-
-                  <Link href="/anulowany-lot" className="group">
-                    <Card className="h-full transition-all hover:shadow-lg hover:border-primary">
-                      <CardHeader>
-                        <CardTitle className="group-hover:text-primary transition-colors">
-                          Anulowany lot
-                        </CardTitle>
-                        <CardDescription>
-                          Co zrobić gdy linia lotnicza anuluje Twój lot
                         </CardDescription>
                       </CardHeader>
                     </Card>
