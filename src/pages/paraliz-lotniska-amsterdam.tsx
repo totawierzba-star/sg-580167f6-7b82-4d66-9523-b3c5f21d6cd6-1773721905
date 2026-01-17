@@ -14,6 +14,17 @@ import { Plane, User, AlertTriangle, Scale, FileText, ChevronDown } from "lucide
 import Link from "next/link";
 
 export default function ParalizLotniskaAmsterdam() {
+  const [scrollY, setScrollY] = React.useState(0);
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const organizationSchema = createOrganizationSchema();
   
   const articleSchema = createArticleSchema({
@@ -33,11 +44,11 @@ export default function ParalizLotniskaAmsterdam() {
   const faqSchema = createFAQSchema([
     {
       question: "Czy trudne warunki atmosferyczne automatycznie wyłączają odpowiedzialność linii lotniczych?",
-      answer: "Nie. Samo wystąpienie trudnych warunków pogodowych nie wystarcza, aby linia lotnicza została zwolniona z odpowiedzialności. Przewoźnik musi dodatkowo wykazać, że podjął „wszelkie racjonalne środki”, aby uniknąć opóźnienia lub odwołania lotu. W przypadku paraliżu lotniska w Amsterdamie kluczowe znaczenie miały problemy organizacyjne — niewystarczająca liczba pojazdów do odladzania, zbyt małe zapasy płynu do odladzania i brak dywersyfikacji jego dostaw – tym samym wiele wskazuje na to, że zaburzenia ruchu na tym lotnisku nie mogą być uznane za spowodowane przez „nadzwyczajne okoliczności” w rozumieniu Rozporządzenia 261/2004."
+      answer: "Nie. Samo wystąpienie trudnych warunków pogodowych nie wystarcza, aby linia lotnicza została zwolniona z odpowiedzialności. Przewoźnik musi dodatkowo wykazać, że podjął „wszelkie racjonalne środki", aby uniknąć opóźnienia lub odwołania lotu. W przypadku paraliżu lotniska w Amsterdamie kluczowe znaczenie miały problemy organizacyjne — niewystarczająca liczba pojazdów do odladzania, zbyt małe zapasy płynu do odladzania i brak dywersyfikacji jego dostaw – tym samym wiele wskazuje na to, że zaburzenia ruchu na tym lotnisku nie mogą być uznane za spowodowane przez „nadzwyczajne okoliczności" w rozumieniu Rozporządzenia 261/2004."
     },
     {
       question: "W jakich przypadkach przewoźnik może odmówić odszkodowania za odwołanie lotu do Amsterdamu?",
-      answer: "Przewoźnik może odmówić odszkodowania tylko wtedy, gdy udowodni, że: odwołanie było spowodowane nadzwyczajnymi okolicznościami, niemożliwe było uniknięcie odwołania lub opóźnienia lotu, nawet jeśli przewoźnik podjąłby wszystkie racjonalne środki. W praktyce oznacza to, że powołanie się przez linię lotniczą na „złą pogodę” nie jest wystarczające. W przypadku Amsterdamu wiele odwołań wynikało z decyzji biznesowych przewoźników, którzy obawiali się, że ich samoloty utkną na Schiphol. W takich przypadkach należy uznać, że linie lotnicze ponoszą pełną odpowiedzialność wobec pasażerów i są zobowiązane do wypłaty odszkodowań na zasadach określonych Rozporządzeniem (WE) nr 261/2004."
+      answer: "Przewoźnik może odmówić odszkodowania tylko wtedy, gdy udowodni, że: odwołanie było spowodowane nadzwyczajnymi okolicznościami, niemożliwe było uniknięcie odwołania lub opóźnienia lotu, nawet jeśli przewoźnik podjąłby wszystkie racjonalne środki. W praktyce oznacza to, że powołanie się przez linię lotniczą na „złą pogodę" nie jest wystarczające. W przypadku Amsterdamu wiele odwołań wynikało z decyzji biznesowych przewoźników, którzy obawiali się, że ich samoloty utkną na Schiphol. W takich przypadkach należy uznać, że linie lotnicze ponoszą pełną odpowiedzialność wobec pasażerów i są zobowiązane do wypłaty odszkodowań na zasadach określonych Rozporządzeniem (WE) nr 261/2004."
     },
     {
       question: "Czy pasażer musi udowodnić winę przewoźnika?",
@@ -48,14 +59,85 @@ export default function ParalizLotniskaAmsterdam() {
   return (
     <>
       <SEO
-        title="Paraliż Lotniska Amsterdam - Odszkodowania za Odwołane Loty | RekompensataLot.pl"
-        description="Analiza prawna sytuacji pasażerów po paraliżu lotniska Schiphol w Amsterdamie. Czy można uzyskać odszkodowanie za odwołane i opóźnione loty? Poradnik eksperta."
+        title="Paraliż Lotniska Amsterdam - Odszkodowania za Odwołane Loty"
+        description="Czy pasażerowie lotów z Amsterdamu mogą uzyskać odszkodowania po paraliżu lotniska Schiphol? Analiza prawna i praktyczne porady."
+        url="https://rekompensatalot.pl/paraliz-lotniska-amsterdam"
       />
-      <JsonLd data={organizationSchema} />
       <JsonLd data={articleSchema} />
       <JsonLd data={faqSchema} />
+      <JsonLd data={organizationSchema} />
       
-      <main className="min-h-screen bg-background">
+      <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+        {/* Hero Section - Modernized */}
+        <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800">
+          {/* Parallax Background Layer */}
+          <div 
+            className="absolute inset-0 z-0"
+            style={{
+              transform: `translateY(${scrollY * 0.5}px)`,
+              willChange: "transform"
+            }}
+          >
+            <div className="absolute top-20 left-10 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-20 right-10 w-80 h-80 bg-indigo-400/20 rounded-full blur-3xl"></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-400/10 rounded-full blur-3xl"></div>
+          </div>
+
+          {/* Content Layer */}
+          <div className="relative z-10 container mx-auto px-4 py-32">
+            <div className="text-center space-y-8">
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white/90 text-sm font-medium">
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+                <span>Aktualna analiza prawna</span>
+              </div>
+
+              {/* Main heading */}
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                Odszkodowanie za Lot
+                <span className="block mt-3 text-5xl sm:text-6xl lg:text-7xl bg-gradient-to-r from-amber-300 via-orange-400 to-amber-300 bg-clip-text text-transparent font-extrabold">
+                  250-600 EUR
+                </span>
+              </h1>
+
+              {/* Subheading */}
+              <p className="max-w-3xl mx-auto text-lg sm:text-xl text-blue-50 leading-relaxed font-light">
+                Anulowany lot, zmiana godziny odlotu lub lot przesunięty?
+                <span className="block mt-2 font-medium text-white">
+                  Sprawdź, czy należy Ci się rekompensata od linii lotniczej.
+                </span>
+              </p>
+
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
+                <a
+                  href="https://claimwinger.com/pl/odwolany-lot"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-blue-700 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 min-w-[240px]"
+                >
+                  <span className="relative z-10">Sprawdź swoją sprawę</span>
+                  <svg className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+                
+                <button
+                  onClick={() => document.getElementById('article-content')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-white/10 backdrop-blur-sm border-2 border-white/30 rounded-xl hover:bg-white/20 hover:border-white/50 transition-all duration-300 min-w-[240px]"
+                >
+                  Dowiedz się więcej
+                  <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <header className="border-b border-border bg-card">
           <div className="container py-4">
             <div className="flex items-center justify-between">
