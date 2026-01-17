@@ -3,6 +3,7 @@ import { SEO } from "@/components/SEO";
 import { JsonLd, createArticleSchema, createFAQSchema, createOrganizationSchema } from "@/components/JsonLd";
 import { MobileMenu } from "@/components/MobileMenu";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,8 +11,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plane, AlertTriangle, Scale, FileText, ChevronDown, User, CheckCircle2, AlertCircle, Users, TrendingUp, ArrowRight, BadgeCheck } from "lucide-react";
+import { Plane, AlertTriangle, Scale, FileText, ChevronDown, User, CheckCircle2, AlertCircle, Users, TrendingUp, ArrowRight, BadgeCheck, XCircle, Info } from "lucide-react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 export default function ParalizLotniskaAmsterdam() {
   const [scrollY, setScrollY] = React.useState(0);
@@ -44,11 +46,11 @@ export default function ParalizLotniskaAmsterdam() {
   const faqSchema = createFAQSchema([
     {
       question: "Czy trudne warunki atmosferyczne automatycznie wyłączają odpowiedzialność linii lotniczych?",
-      answer: "Nie. Samo wystąpienie trudnych warunków pogodowych nie wystarcza, aby linia lotnicza została zwolniona z odpowiedzialności. Przewoźnik musi dodatkowo wykazać, że podjął „wszelkie racjonalne środki”, aby uniknąć opóźnienia lub odwołania lotu. W przypadku paraliżu lotniska w Amsterdamie kluczowe znaczenie miały problemy organizacyjne — niewystarczająca liczba pojazdów do odladzania, zbyt małe zapasy płynu do odladzania i brak dywersyfikacji jego dostaw – tym samym wiele wskazuje na to, że zaburzenia ruchu na tym lotnisku nie mogą być uznane za spowodowane przez „nadzwyczajne okoliczności” w rozumieniu Rozporządzenia 261/2004."
+      answer: "Nie. Samo wystąpienie trudnych warunków pogodowych nie wystarcza, aby linia lotnicza została zwolniona z odpowiedzialności. Przewoźnik musi dodatkowo wykazać, że podjął „wszelkie racjonalne środki", aby uniknąć opóźnienia lub odwołania lotu. W przypadku paraliżu lotniska w Amsterdamie kluczowe znaczenie miały problemy organizacyjne — niewystarczająca liczba pojazdów do odladzania, zbyt małe zapasy płynu do odladzania i brak dywersyfikacji jego dostaw – tym samym wiele wskazuje na to, że zaburzenia ruchu na tym lotnisku nie mogą być uznane za spowodowane przez „nadzwyczajne okoliczności" w rozumieniu Rozporządzenia 261/2004."
     },
     {
       question: "W jakich przypadkach przewoźnik może odmówić odszkodowania za odwołanie lotu do Amsterdamu?",
-      answer: "Przewoźnik może odmówić odszkodowania tylko wtedy, gdy udowodni, że: odwołanie było spowodowane nadzwyczajnymi okolicznościami, niemożliwe było uniknięcie odwołania lub opóźnienia lotu, nawet jeśli przewoźnik podjąłby wszystkie racjonalne środki. W praktyce oznacza to, że powołanie się przez linię lotniczą na „złą pogodę” nie jest wystarczające. W przypadku Amsterdamu wiele odwołań wynikało z decyzji biznesowych przewoźników, którzy obawiali się, że ich samoloty utkną na Schiphol. W takich przypadkach należy uznać, że linie lotnicze ponoszą pełną odpowiedzialność wobec pasażerów i są zobowiązane do wypłaty odszkodowań na zasadach określonych Rozporządzeniem (WE) nr 261/2004."
+      answer: "Przewoźnik może odmówić odszkodowania tylko wtedy, gdy udowodni, że: odwołanie było spowodowane nadzwyczajnymi okolicznościami, niemożliwe było uniknięcie odwołania lub opóźnienia lotu, nawet jeśli przewoźnik podjąłby wszystkie racjonalne środki. W praktyce oznacza to, że powołanie się przez linię lotniczą na „złą pogodę" nie jest wystarczające. W przypadku Amsterdamu wiele odwołań wynikało z decyzji biznesowych przewoźników, którzy obawiali się, że ich samoloty utkną na Schiphol. W takich przypadkach należy uznać, że linie lotnicze ponoszą pełną odpowiedzialność wobec pasażerów i są zobowiązane do wypłaty odszkodowań na zasadach określonych Rozporządzeniem (WE) nr 261/2004."
     },
     {
       question: "Czy pasażer musi udowodnić winę przewoźnika?",
@@ -68,66 +70,108 @@ export default function ParalizLotniskaAmsterdam() {
       <JsonLd data={organizationSchema} />
       
       <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-        {/* Hero Section - Modernized with Parallax */}
-        <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800">
-          {/* Parallax Background Layer */}
-          <div 
+        {/* Hero Section */}
+        <section className="relative min-h-[600px] bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white overflow-hidden">
+          {/* Parallax Background */}
+          <motion.div 
             className="absolute inset-0 z-0"
-            style={{
+            style={{ 
               transform: `translateY(${scrollY * 0.5}px)`,
               willChange: "transform"
             }}
           >
-            <div className="absolute top-20 left-10 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-20 right-10 w-80 h-80 bg-indigo-400/20 rounded-full blur-3xl"></div>
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-400/10 rounded-full blur-3xl"></div>
-          </div>
+            {/* Decorative elements */}
+            <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/20 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-20 right-10 w-96 h-96 bg-indigo-400/20 rounded-full blur-3xl"></div>
+          </motion.div>
 
-          {/* Content Layer */}
           <div className="relative z-10 container mx-auto px-4 py-32">
-            <div className="text-center space-y-8">
+            <div className="max-w-4xl mx-auto text-center space-y-8">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white/90 text-sm font-medium animate-in fade-in slide-in-from-bottom-4 duration-700">
-                <BadgeCheck className="w-4 h-4 text-emerald-400" />
-                <span>Aktualna analiza prawna</span>
-              </div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+              >
+                <Badge variant="secondary" className="bg-white/10 text-white border-white/20 backdrop-blur-sm px-4 py-2 text-sm font-medium">
+                  <Info className="w-4 h-4 mr-2 inline" />
+                  Aktualna analiza prawna
+                </Badge>
+              </motion.div>
 
-              {/* Main heading */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight animate-in fade-in slide-in-from-bottom-8 duration-700 delay-100">
+              {/* Main Heading */}
+              <motion.h1 
+                className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+              >
                 Odszkodowanie za Lot
-                <span className="block mt-4 text-6xl sm:text-7xl lg:text-8xl bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 bg-clip-text text-transparent font-extrabold drop-shadow-sm">
-                  250-600 EUR
-                </span>
-              </h1>
+              </motion.h1>
 
-              {/* Subheading */}
-              <p className="max-w-3xl mx-auto text-lg sm:text-xl text-blue-100 leading-relaxed font-light animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200">
-                Anulowany lot, zmiana godziny odlotu lub lot przesunięty?
-                <span className="block mt-2 font-medium text-white">
-                  Sprawdź, czy należy Ci się rekompensata od linii lotniczej.
-                </span>
-              </p>
+              {/* Amount */}
+              <motion.div 
+                className="text-5xl md:text-6xl lg:text-7xl font-extrabold bg-gradient-to-r from-orange-400 via-yellow-300 to-amber-400 bg-clip-text text-transparent"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.7, delay: 0.4, ease: [0.34, 1.56, 0.64, 1] }}
+              >
+                250-600 EUR
+              </motion.div>
+
+              {/* Description */}
+              <motion.p 
+                className="text-lg md:text-xl text-blue-50 font-light max-w-2xl mx-auto leading-relaxed"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.6, ease: "easeOut" }}
+              >
+                Anulowany lot, zmiana godziny odlotu lub lot przesunięty?<br />
+                Sprawdź, czy należy Ci się rekompensata od linii lotniczej.
+              </motion.p>
 
               {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
-                <a
-                  href="https://claimwinger.com/pl/odwolany-lot"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative inline-flex items-center justify-center px-8 py-4 text-base font-bold text-blue-700 bg-white rounded-xl shadow-[0_0_40px_-10px_rgba(255,255,255,0.3)] hover:shadow-[0_0_60px_-15px_rgba(255,255,255,0.5)] transition-all duration-300 hover:scale-105 hover:-translate-y-1 min-w-[260px]"
+              <motion.div 
+                className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.8, ease: "easeOut" }}
+              >
+                <motion.div
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 17 }}
                 >
-                  <span className="relative z-10">Sprawdź swoją sprawę</span>
-                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </a>
-                
-                <button
-                  onClick={() => document.getElementById('article-content')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-white/5 backdrop-blur-sm border border-white/20 rounded-xl hover:bg-white/10 hover:border-white/40 transition-all duration-300 min-w-[260px]"
+                  <Button 
+                    asChild
+                    size="lg"
+                    className="bg-white text-blue-700 hover:bg-blue-50 font-semibold px-8 py-6 text-lg shadow-xl hover:shadow-2xl transition-all min-w-[240px]"
+                  >
+                    <a href="https://claimwinger.com" target="_blank" rel="noopener noreferrer">
+                      Sprawdź swoją sprawę
+                      <ArrowRight className="ml-2 h-5 w-5" />
+                    </a>
+                  </Button>
+                </motion.div>
+
+                <motion.div
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 17 }}
                 >
-                  Dowiedz się więcej
-                  <ChevronDown className="ml-2 w-5 h-5" />
-                </button>
-              </div>
+                  <Button 
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className="bg-transparent border-2 border-white text-white hover:bg-white/10 backdrop-blur-sm font-medium px-8 py-6 text-lg min-w-[240px]"
+                  >
+                    <a href="#article-content">
+                      Dowiedz się więcej
+                      <ArrowRight className="ml-2 h-5 w-5" />
+                    </a>
+                  </Button>
+                </motion.div>
+              </motion.div>
             </div>
           </div>
 
@@ -306,7 +350,7 @@ export default function ParalizLotniskaAmsterdam() {
                   </p>
 
                   <p>
-                    Zgodnie z <a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX%3A32004R0261" target="_blank" rel="nofollow noopener" className="text-blue-600 hover:text-blue-800 font-medium underline decoration-blue-200 hover:decoration-blue-600 transition-all">Rozporządzeniem (WE) nr 261/2004 Parlamentu Europejskiego i Rady z dnia 11 lutego 2004 r.</a> linie lotnicze nie są zobowiązane do wypłacenia odszkodowań jeśli wykażą, że <Link href="/anulowanie-lotu" className="text-blue-600 hover:text-blue-800 font-medium underline decoration-blue-200 hover:decoration-blue-600 transition-all">odwołanie lotu</Link> spowodowane zostało zaistnieniem nadzwyczajnych okoliczności, których nie można było uniknąć pomimo podjęcia wszelkich racjonalnych środków. Do takich „nadzwyczajnych okoliczności” zalicza się w orzecznictwie powszechnie zjawiska pogodowe.
+                    Zgodnie z <a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX%3A32004R0261" target="_blank" rel="nofollow noopener" className="text-blue-600 hover:text-blue-800 font-medium underline decoration-blue-200 hover:decoration-blue-600 transition-all">Rozporządzeniem (WE) nr 261/2004 Parlamentu Europejskiego i Rady z dnia 11 lutego 2004 r.</a> linie lotnicze nie są zobowiązane do wypłacenia odszkodowań jeśli wykażą, że <Link href="/anulowanie-lotu" className="text-blue-600 hover:text-blue-800 font-medium underline decoration-blue-200 hover:decoration-blue-600 transition-all">odwołanie lotu</Link> spowodowane zostało zaistnieniem nadzwyczajnych okoliczności, których nie można było uniknąć pomimo podjęcia wszelkich racjonalnych środków. Do takich „nadzwyczajnych okoliczności" zalicza się w orzecznictwie powszechnie zjawiska pogodowe.
                   </p>
 
                   <h2 className="text-2xl font-bold text-slate-900 mt-12 mb-6 flex items-center gap-3">
@@ -326,7 +370,7 @@ export default function ParalizLotniskaAmsterdam() {
                       Za organizację odladzania odpowiadają linie lotnicze
                     </h3>
                     <p className="text-blue-800 leading-relaxed">
-                      Powyższe okoliczności dotyczą kwestii organizacyjnych, pozostających w pełni pod kontrolą linii lotniczych. Tym samym nie sposób uznać, że stanowią one „nadzwyczajne okoliczności” w rozumieniu Rozporządzenia (WE) nr 261/2004 Parlamentu Europejskiego i Rady z dnia 11 lutego 2004. Wynika to z faktu, że gdyby zapewniono większą liczbę urządzeń do odśnieżania, a także większe zapasy płynu do odladzania (lub ewentualnie zapewniono by możliwość uzyskania jego szybkich dostaw i ze zdywersyfikowanych źródeł) nie doszłoby prawdopodobnie do masowych odwołań i opóźnień lotów.
+                      Powyższe okoliczności dotyczą kwestii organizacyjnych, pozostających w pełni pod kontrolą linii lotniczych. Tym samym nie sposób uznać, że stanowią one „nadzwyczajne okoliczności" w rozumieniu Rozporządzenia (WE) nr 261/2004 Parlamentu Europejskiego i Rady z dnia 11 lutego 2004. Wynika to z faktu, że gdyby zapewniono większą liczbę urządzeń do odśnieżania, a także większe zapasy płynu do odladzania (lub ewentualnie zapewniono by możliwość uzyskania jego szybkich dostaw i ze zdywersyfikowanych źródeł) nie doszłoby prawdopodobnie do masowych odwołań i opóźnień lotów.
                     </p>
                   </div>
 
@@ -352,7 +396,7 @@ export default function ParalizLotniskaAmsterdam() {
                     Oczywiście należy uwzględnić, że Amsterdam obsługuje ogromną większość połączeń lotniczych w Holandii – nawet 85% całego ruchu lotniczego w tym kraju. Wydaje się przy tym, że infrastruktura mająca na celu umożliwienie realizacji lotów w warunkach zimowych, w tym w szczególności liczba pojazdów do odladzania nie była dostosowana do liczby realizowanych połączeń, co przesądziło o rozwoju katastrofalnej sytuacji w pierwszych dniach stycznia.
                   </p>
 
-                  <h2 className="text-2xl font-bold text-slate-900 mt-12 mb-6">Pojęcie „nadzwyczajnych okoliczności” jest interpretowane bardzo wąsko</h2>
+                  <h2 className="text-2xl font-bold text-slate-900 mt-12 mb-6">Pojęcie „nadzwyczajnych okoliczności" jest interpretowane bardzo wąsko</h2>
                   
                   <p>
                     Zgodnie z art. 5 ust. 3 Rozporządzenia (WE) nr 261/2004 Parlamentu Europejskiego i Rady z dnia 11 lutego 2004 r., obsługujący przewoźnik lotniczy nie jest zobowiązany do wypłaty <Link href="/rekompensata-za-lot" className="text-blue-600 hover:text-blue-800 font-medium underline decoration-blue-200 hover:decoration-blue-600 transition-all">rekompensaty</Link> przewidzianej jeżeli może dowieść, że odwołanie jest spowodowane zaistnieniem nadzwyczajnych okoliczności, których nie można było uniknąć pomimo podjęcia wszelkich racjonalnych środków.
@@ -371,18 +415,18 @@ export default function ParalizLotniskaAmsterdam() {
                   </p>
 
                   <p>
-                    W orzecznictwie Trybunału Sprawiedliwości Unii Europejskiej, a także w orzecznictwie sądów krajowych orzekających w sprawach związanych z <Link href="/odszkodowanie-za-lot" className="text-blue-600 hover:text-blue-800 font-medium underline decoration-blue-200 hover:decoration-blue-600 transition-all">odszkodowaniami</Link> za opóźnienie i odwołanie lotów, pojęcie „nadzwyczajnych okoliczności” zwalniających przewoźnika z odpowiedzialności interpretowane jest bardzo wąsko.
+                    W orzecznictwie Trybunału Sprawiedliwości Unii Europejskiej, a także w orzecznictwie sądów krajowych orzekających w sprawach związanych z <Link href="/odszkodowanie-za-lot" className="text-blue-600 hover:text-blue-800 font-medium underline decoration-blue-200 hover:decoration-blue-600 transition-all">odszkodowaniami</Link> za opóźnienie i odwołanie lotów, pojęcie „nadzwyczajnych okoliczności" zwalniających przewoźnika z odpowiedzialności interpretowane jest bardzo wąsko.
                   </p>
 
                   <p>
-                    Przykładem takiej wykładni przepisów Rozporządzenia (WE) nr 261/2004 jest wyrok Trybunału Sprawiedliwości Unii Europejskiej z dnia 22 grudnia 2008 r. w sprawie C-549/07, w którym podkreślono, że za „nadzwyczajne okoliczności” w rozumienie tego aktu prawnego uznać można jedynie problem, będący następstwem zdarzeń, które – ze względu na swój charakter lub źródło – nie wpisują się w ramy normalnego wykonywania działalności danego przewoźnika lotniczego i nie pozwalają mu na skuteczne nad nimi panowanie.
+                    Przykładem takiej wykładni przepisów Rozporządzenia (WE) nr 261/2004 jest wyrok Trybunału Sprawiedliwości Unii Europejskiej z dnia 22 grudnia 2008 r. w sprawie C-549/07, w którym podkreślono, że za „nadzwyczajne okoliczności" w rozumienie tego aktu prawnego uznać można jedynie problem, będący następstwem zdarzeń, które – ze względu na swój charakter lub źródło – nie wpisują się w ramy normalnego wykonywania działalności danego przewoźnika lotniczego i nie pozwalają mu na skuteczne nad nimi panowanie.
                   </p>
 
                   <p>
                     Powyższe orzecznictwo zgodne jest z dobrze utrwaloną zasadą, że w przypadku wykładni pojęć zawartych w przepisie, który stanowi odstępstwo od zasady lub, dokładniej, od przepisów wspólnotowych mających na celu ochronę konsumentów, powinny być one interpretowane w wąski sposób (wyrok TSUE z dnia 10 marca 2005 r. w sprawie C-336/03).
                   </p>
 
-                  <h2 className="text-2xl font-bold text-slate-900 mt-12 mb-6">Czy linie lotnicze podjęły „wszelkie racjonalne środki”</h2>
+                  <h2 className="text-2xl font-bold text-slate-900 mt-12 mb-6">Czy linie lotnicze podjęły „wszelkie racjonalne środki"</h2>
                   
                   <p>
                     W analizowanym przypadku wydaje się występować wiele przesłanek wskazujących na to, że linie lotnicze mogły skutecznie zapanować nad okolicznościami, które spowodowały w Amsterdamie odwołania i opóźnienia lotów. W szczególności linie lotnicze mogły zapewnić:
@@ -402,7 +446,7 @@ export default function ParalizLotniskaAmsterdam() {
                   </ul>
 
                   <p>
-                    Tym samym można domniemywać, że wykazanie przez przewoźników, że podjęli „wszelkie racjonalne środki” wymagane Rozporządzeniem (WE) nr 261/2004, aby ich samoloty doleciały na czas do lotnisk docelowych, może nastręczać daleko idące problemy – ostateczne rozstrzygnięcie tej kwestii wymagać będzie przy tym ostrożnej analizy poszczególnych przypadków.
+                    Tym samym można domniemywać, że wykazanie przez przewoźników, że podjęli „wszelkie racjonalne środki" wymagane Rozporządzeniem (WE) nr 261/2004, aby ich samoloty doleciały na czas do lotnisk docelowych, może nastręczać daleko idące problemy – ostateczne rozstrzygnięcie tej kwestii wymagać będzie przy tym ostrożnej analizy poszczególnych przypadków.
                   </p>
 
                   <div className="bg-slate-50 border-l-4 border-blue-600 p-6 my-8">
@@ -412,11 +456,11 @@ export default function ParalizLotniskaAmsterdam() {
                     </h3>
                     <div className="space-y-4 text-slate-700">
                       <p>
-                        Co bardzo ważne, ciężar dowodu spoczywa na liniach lotniczych – to przewoźnik musi wykazać, że podjął „wszelkie racjonalne środki” w celu zapewnienia terminowej realizacji lotów, a tym samym opóźnienie lub <Link href="/lot-przesuniety" className="text-blue-600 hover:text-blue-800 font-medium underline decoration-blue-200 hover:decoration-blue-600 transition-all">odwołanie lotu</Link> zostało spowodowane „nadzwyczajnymi okolicznościami”. Ewentualnie linie lotnicze mogą udowodnić, że podjęcie jakichkolwiek środków w celu uniknięcia zaburzeń ruchu lotniczego w Amsterdamie nie było możliwe.
+                        Co bardzo ważne, ciężar dowodu spoczywa na liniach lotniczych – to przewoźnik musi wykazać, że podjął „wszelkie racjonalne środki" w celu zapewnienia terminowej realizacji lotów, a tym samym opóźnienie lub <Link href="/lot-przesuniety" className="text-blue-600 hover:text-blue-800 font-medium underline decoration-blue-200 hover:decoration-blue-600 transition-all">odwołanie lotu</Link> zostało spowodowane „nadzwyczajnymi okolicznościami". Ewentualnie linie lotnicze mogą udowodnić, że podjęcie jakichkolwiek środków w celu uniknięcia zaburzeń ruchu lotniczego w Amsterdamie nie było możliwe.
                       </p>
 
                       <p>
-                        Dla pasażera ma to bardzo istotne konsekwencje. Przede wszystkim nie musi on samodzielnie udowadniać, że linia lotnicza mogła uniknąć opóźnienia lub odwołania lotu. To przewoźnik ma obowiązek przedstawić konkretne, wiarygodne i szczegółowe dowody na istnienie „nadzwyczajnych okoliczności” oraz na to, że podjął wszystkie możliwe działania, aby im zapobiec.
+                        Dla pasażera ma to bardzo istotne konsekwencje. Przede wszystkim nie musi on samodzielnie udowadniać, że linia lotnicza mogła uniknąć opóźnienia lub odwołania lotu. To przewoźnik ma obowiązek przedstawić konkretne, wiarygodne i szczegółowe dowody na istnienie „nadzwyczajnych okoliczności" oraz na to, że podjął wszystkie możliwe działania, aby im zapobiec.
                       </p>
 
                       <p>
@@ -424,7 +468,7 @@ export default function ParalizLotniskaAmsterdam() {
                       </p>
 
                       <p>
-                        W efekcie, nawet w sytuacjach złożonych – takich jak paraliż ruchu lotniczego w Amsterdamie – pasażerowie mają realną szansę na uzyskanie odszkodowania, jeśli przewoźnik nie będzie w stanie przedstawić przekonujących dowodów na istnienie i nieuchronność „nadzwyczajnych okoliczności”. Samo ogólne powołanie się na „złą pogodę” nie jest bowiem wystarczające.
+                        W efekcie, nawet w sytuacjach złożonych – takich jak paraliż ruchu lotniczego w Amsterdamie – pasażerowie mają realną szansę na uzyskanie odszkodowania, jeśli przewoźnik nie będzie w stanie przedstawić przekonujących dowodów na istnienie i nieuchronność „nadzwyczajnych okoliczności". Samo ogólne powołanie się na „złą pogodę" nie jest bowiem wystarczające.
                       </p>
                     </div>
                   </div>
@@ -461,10 +505,10 @@ export default function ParalizLotniskaAmsterdam() {
                         </CardHeader>
                         <CardContent className="text-slate-600 leading-relaxed">
                           <p>
-                            Nie. Samo wystąpienie trudnych warunków pogodowych nie wystarcza, aby linia lotnicza została zwolniona z odpowiedzialności. Przewoźnik musi dodatkowo wykazać, że podjął „wszelkie racjonalne środki”, aby uniknąć opóźnienia lub <Link href="/zmiana-godziny-odlotu" className="text-blue-600 hover:underline">odwołania lotu</Link>.
+                            Nie. Samo wystąpienie trudnych warunków pogodowych nie wystarcza, aby linia lotnicza została zwolniona z odpowiedzialności. Przewoźnik musi dodatkowo wykazać, że podjął „wszelkie racjonalne środki", aby uniknąć opóźnienia lub <Link href="/zmiana-godziny-odlotu" className="text-blue-600 hover:underline">odwołania lotu</Link>.
                           </p>
                           <p className="mt-3">
-                            W przypadku paraliżu lotniska w Amsterdamie kluczowe znaczenie miały problemy organizacyjne — niewystarczająca liczba pojazdów do odladzania, zbyt małe zapasy płynu do odladzania i brak dywersyfikacji jego dostaw – tym samym wiele wskazuje na to, że zaburzenia ruchu na tym lotnisku nie mogą być uznane za spowodowane przez „nadzwyczajne okoliczności” w rozumieniu Rozporządzenia 261/2004.
+                            W przypadku paraliżu lotniska w Amsterdamie kluczowe znaczenie miały problemy organizacyjne — niewystarczająca liczba pojazdów do odladzania, zbyt małe zapasy płynu do odladzania i brak dywersyfikacji jego dostaw – tym samym wiele wskazuje na to, że zaburzenia ruchu na tym lotnisku nie mogą być uznane za spowodowane przez „nadzwyczajne okoliczności" w rozumieniu Rozporządzenia 261/2004.
                           </p>
                         </CardContent>
                       </Card>
@@ -483,7 +527,7 @@ export default function ParalizLotniskaAmsterdam() {
                             <li>niemożliwe było uniknięcie odwołania lub opóźnienia lotu, nawet jeśli przewoźnik podjąłby wszystkie racjonalne środki.</li>
                           </ul>
                           <p>
-                            W praktyce oznacza to, że powołanie się przez linię lotniczą na „złą pogodę” nie jest wystarczające.
+                            W praktyce oznacza to, że powołanie się przez linię lotniczą na „złą pogodę" nie jest wystarczające.
                           </p>
                           <p className="mt-3">
                             W przypadku Amsterdamu wiele odwołań wynikało z decyzji biznesowych przewoźników, którzy obawiali się, że ich samoloty utkną na Schiphol. W takich przypadkach należy uznać, że linie lotnicze ponoszą pełną odpowiedzialność wobec pasażerów i są zobowiązane do wypłaty odszkodowań na zasadach określonych Rozporządzeniem (WE) nr 261/2004.
