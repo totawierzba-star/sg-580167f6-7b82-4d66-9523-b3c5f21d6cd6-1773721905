@@ -191,6 +191,18 @@ export default function Home() {
                         Paraliż Amsterdam
                       </Link>
                     </DropdownMenuItem>
+                    <Link
+                      href="/zwrot-za-lot"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
+                    >
+                      Zwrot za lot
+                    </Link>
+                    <Link
+                      href="/dlaczego-linie-odrzucaja-wnioski"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
+                    >
+                      Odrzucony wniosek
+                    </Link>
                   </DropdownMenuContent>
                 </DropdownMenu>
 
