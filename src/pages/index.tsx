@@ -191,18 +191,16 @@ export default function Home() {
                         Paraliż Amsterdam
                       </Link>
                     </DropdownMenuItem>
-                    <Link
-                      href="/zwrot-za-lot"
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-                    >
-                      Zwrot za lot
-                    </Link>
-                    <Link
-                      href="/dlaczego-linie-odrzucaja-wnioski"
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-                    >
-                      Odrzucony wniosek
-                    </Link>
+                    <DropdownMenuItem asChild>
+                      <Link href="/dlaczego-linie-odrzucaja-wnioski" className="cursor-pointer">
+                        Dlaczego Linie Odrzucają Wnioski
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/jak-wydac-odszkodowanie" className="cursor-pointer">
+                        Jak Wydać Odszkodowanie
+                      </Link>
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
 
@@ -220,11 +218,6 @@ export default function Home() {
                     <DropdownMenuItem asChild>
                       <Link href="/porownanie-firm-odszkodowawczych" className="cursor-pointer">
                         Porównanie Firm
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link href="/dlaczego-linie-odrzucaja-wnioski" className="cursor-pointer">
-                        Dlaczego Linie Odrzucają Wnioski
                       </Link>
                     </DropdownMenuItem>
                   </DropdownMenuContent>

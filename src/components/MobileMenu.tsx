@@ -10,6 +10,7 @@ export function MobileMenu() {
     { href: "/anulowany-lot", label: "Anulowany Lot" },
     { href: "/lot-przesuniety", label: "Lot Przesunięty" },
     { href: "/odszkodowanie-za-lot", label: "Odszkodowanie" },
+    { href: "/jak-wydac-odszkodowanie", label: "Jak Wydać Odszkodowanie" },
     { href: "/firmy-odszkodowawcze", label: "Firmy Odszkodowawcze" },
     { href: "/porownanie-firm-odszkodowawczych", label: "Porównanie Firm" }
   ];
