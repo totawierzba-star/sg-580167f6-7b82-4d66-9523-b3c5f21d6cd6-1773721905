@@ -11,7 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plane, AlertTriangle, Scale, FileText, ChevronDown, User, CheckCircle2, AlertCircle, Users, TrendingUp, ArrowRight, BadgeCheck, XCircle, Info } from "lucide-react";
+import { Plane, AlertTriangle, Scale, FileText, ChevronDown, User, CheckCircle2, Users, TrendingUp, ArrowRight, Info } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -46,15 +46,15 @@ export default function ParalizLotniskaAmsterdam() {
   const faqSchema = createFAQSchema([
     {
       question: "Czy trudne warunki atmosferyczne automatycznie wyłączają odpowiedzialność linii lotniczych?",
-      answer: "Nie. Samo wystąpienie trudnych warunków pogodowych nie wystarcza, aby linia lotnicza została zwolniona z odpowiedzialności. Przewoźnik musi dodatkowo wykazać, że podjął „wszelkie racjonalne środki", aby uniknąć opóźnienia lub odwołania lotu. W przypadku paraliżu lotniska w Amsterdamie kluczowe znaczenie miały problemy organizacyjne — niewystarczająca liczba pojazdów do odladzania, zbyt małe zapasy płynu do odladzania i brak dywersyfikacji jego dostaw – tym samym wiele wskazuje na to, że zaburzenia ruchu na tym lotnisku nie mogą być uznane za spowodowane przez „nadzwyczajne okoliczności" w rozumieniu Rozporządzenia 261/2004."
+      answer: `Nie. Samo wystąpienie trudnych warunków pogodowych nie wystarcza, aby linia lotnicza została zwolniona z odpowiedzialności. Przewoźnik musi dodatkowo wykazać, że podjął „wszelkie racjonalne środki”, aby uniknąć opóźnienia lub odwołania lotu. W przypadku paraliżu lotniska w Amsterdamie kluczowe znaczenie miały problemy organizacyjne — niewystarczająca liczba pojazdów do odladzania, zbyt małe zapasy płynu do odladzania i brak dywersyfikacji jego dostaw – tym samym wiele wskazuje na to, że zaburzenia ruchu na tym lotnisku nie mogą być uznane za spowodowane przez „nadzwyczajne okoliczności” w rozumieniu Rozporządzenia 261/2004.`
     },
     {
       question: "W jakich przypadkach przewoźnik może odmówić odszkodowania za odwołanie lotu do Amsterdamu?",
-      answer: "Przewoźnik może odmówić odszkodowania tylko wtedy, gdy udowodni, że: odwołanie było spowodowane nadzwyczajnymi okolicznościami, niemożliwe było uniknięcie odwołania lub opóźnienia lotu, nawet jeśli przewoźnik podjąłby wszystkie racjonalne środki. W praktyce oznacza to, że powołanie się przez linię lotniczą na „złą pogodę" nie jest wystarczające. W przypadku Amsterdamu wiele odwołań wynikało z decyzji biznesowych przewoźników, którzy obawiali się, że ich samoloty utkną na Schiphol. W takich przypadkach należy uznać, że linie lotnicze ponoszą pełną odpowiedzialność wobec pasażerów i są zobowiązane do wypłaty odszkodowań na zasadach określonych Rozporządzeniem (WE) nr 261/2004."
+      answer: `Przewoźnik może odmówić odszkodowania tylko wtedy, gdy udowodni, że: odwołanie było spowodowane nadzwyczajnymi okolicznościami, niemożliwe było uniknięcie odwołania lub opóźnienia lotu, nawet jeśli przewoźnik podjąłby wszystkie racjonalne środki. W praktyce oznacza to, że powołanie się przez linię lotniczą na „złą pogodę” nie jest wystarczające. W przypadku Amsterdamu wiele odwołań wynikało z decyzji biznesowych przewoźników, którzy obawiali się, że ich samoloty utkną na Schiphol. W takich przypadkach należy uznać, że linie lotnicze ponoszą pełną odpowiedzialność wobec pasażerów i są zobowiązane do wypłaty odszkodowań na zasadach określonych Rozporządzeniem (WE) nr 261/2004.`
     },
     {
       question: "Czy pasażer musi udowodnić winę przewoźnika?",
-      answer: "Nie. Ciężar dowodu spoczywa w całości na linii lotniczej. Pasażer nie musi wykazywać, że przewoźnik popełnił błąd organizacyjny ani że mógł uniknąć opóźnienia. To przewoźnik musi udowodnić: istnienie nadzwyczajnych okoliczności, ich nieuchronność, oraz podjęcie wszystkich możliwych działań zapobiegawczych."
+      answer: `Nie. Ciężar dowodu spoczywa w całości na linii lotniczej. Pasażer nie musi wykazywać, że przewoźnik popełnił błąd organizacyjny ani że mógł uniknąć opóźnienia. To przewoźnik musi udowodnić: istnienie nadzwyczajnych okoliczności, ich nieuchronność, oraz podjęcie wszystkich możliwych działań zapobiegawczych.`
     }
   ]);
 
