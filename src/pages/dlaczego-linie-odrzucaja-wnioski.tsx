@@ -22,8 +22,12 @@ export default function DlaczegoLinieOdrzucajaWnioski() {
     description: "Dowiedz się, dlaczego linie lotnicze odrzucają wnioski o odszkodowanie i co możesz zrobić, gdy odmowa jest bezpodstawna. Praktyczny przewodnik prawny.",
     datePublished: "2026-01-18T00:00:00Z",
     dateModified: "2026-01-18T00:00:00Z",
-    authorName: "Zespół Prawny RekompensataLot.info",
-    authorUrl: "https://rekompensatalot.pl"
+    url: "https://rekompensatalot.pl/dlaczego-linie-odrzucaja-wnioski",
+    author: {
+      "@type": "Organization",
+      name: "Zespół Prawny RekompensataLot.info",
+      url: "https://rekompensatalot.pl"
+    }
   });
 
   const faqSchema = createFAQSchema([
@@ -116,18 +120,21 @@ export default function DlaczegoLinieOdrzucajaWnioski() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.8, ease: "easeOut" }}
               >
-                <Link href="#przyczyny">
-                  <Button 
-                    size="lg" 
-                    className="bg-white text-red-700 hover:bg-gray-50 shadow-lg hover:shadow-xl transition-all min-w-[200px] group"
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.98 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                  >
-                    Przeczytaj poradnik
-                    <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Button>
-                </Link>
+                <motion.div
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                >
+                  <Link href="#przyczyny">
+                    <Button 
+                      size="lg" 
+                      className="bg-white text-red-700 hover:bg-gray-50 shadow-lg hover:shadow-xl transition-all min-w-[200px] group"
+                    >
+                      Przeczytaj poradnik
+                      <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+                  </Link>
+                </motion.div>
               </motion.div>
             </div>
           </div>
