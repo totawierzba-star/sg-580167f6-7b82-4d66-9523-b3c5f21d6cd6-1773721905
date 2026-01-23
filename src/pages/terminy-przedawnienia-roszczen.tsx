@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Clock, Calendar, AlertTriangle, CheckCircle, Info, Scale } from "lucide-react";
-import { createArticleSchema, createBreadcrumbSchema, createFAQSchema } from "@/components/JsonLd";
+import { JsonLd, createArticleSchema, createBreadcrumbSchema, createFAQSchema } from "@/components/JsonLd";
 import Link from "next/link";
 
 export default function TerminyPrzedawnieniaRoszczen() {
@@ -56,18 +56,18 @@ export default function TerminyPrzedawnieniaRoszczen() {
         description="Szczegółowy przewodnik po terminach przedawnienia roszczeń o odszkodowanie za zakłócone loty. Dowiedz się, ile masz czasu na złożenie wniosku w poszczególnych krajach UE i co się stanie po upływie terminu."
         url="https://rekompensatalot.pl/terminy-przedawnienia-roszczen"
       />
-      {createArticleSchema({
+      <JsonLd data={createArticleSchema({
         headline: "Terminy Przedawnienia Roszczeń Lotniczych - Kompletny Przewodnik Prawny",
         description: "Wszystko o terminach przedawnienia roszczeń o rekompensatę za zakłócone loty lotnicze w krajach UE",
         datePublished: "2026-01-23",
         dateModified: "2026-01-23",
         url: "https://rekompensatalot.pl/terminy-przedawnienia-roszczen"
-      })}
-      {createBreadcrumbSchema([
+      })} />
+      <JsonLd data={createBreadcrumbSchema([
         { name: "Strona główna", url: "https://rekompensatalot.pl" },
         { name: "Terminy Przedawnienia", url: "https://rekompensatalot.pl/terminy-przedawnienia-roszczen" }
-      ])}
-      {createFAQSchema(faqItems)}
+      ])} />
+      <JsonLd data={createFAQSchema(faqItems)} />
 
       <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-slate-950 dark:to-slate-900">
         {/* Hero */}

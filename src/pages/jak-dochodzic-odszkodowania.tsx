@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Scale, FileText, Clock, CheckCircle, AlertCircle, Info } from "lucide-react";
-import { createArticleSchema, createBreadcrumbSchema, createFAQSchema } from "@/components/JsonLd";
+import { JsonLd, createArticleSchema, createBreadcrumbSchema, createFAQSchema } from "@/components/JsonLd";
 import Link from "next/link";
 
 export default function JakDochodzicOdszkodowania() {
@@ -43,18 +43,18 @@ export default function JakDochodzicOdszkodowania() {
         description="Kompletny przewodnik prawny: jak skutecznie dochodzić rekompensaty za zakłócony lot, jakie dokumenty przygotować, jak składać reklamację i co robić w przypadku odmowy linii lotniczej."
         url="https://rekompensatalot.pl/jak-dochodzic-odszkodowania"
       />
-      {createArticleSchema({
+      <JsonLd data={createArticleSchema({
         headline: "Jak Dochodzić Odszkodowania za Lot - Procedura Prawna Krok po Kroku",
         description: "Szczegółowy przewodnik po procedurze dochodzenia rekompensaty za zakłócony lot lotniczy zgodnie z Rozporządzeniem EU 261/2004",
         datePublished: "2026-01-23",
         dateModified: "2026-01-23",
         url: "https://rekompensatalot.pl/jak-dochodzic-odszkodowania"
-      })}
-      {createBreadcrumbSchema([
+      })} />
+      <JsonLd data={createBreadcrumbSchema([
         { name: "Strona główna", url: "https://rekompensatalot.pl" },
         { name: "Jak Dochodzić Odszkodowania", url: "https://rekompensatalot.pl/jak-dochodzic-odszkodowania" }
-      ])}
-      {createFAQSchema(faqItems)}
+      ])} />
+      <JsonLd data={createFAQSchema(faqItems)} />
 
       <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-slate-950 dark:to-slate-900">
         {/* Hero Section */}
