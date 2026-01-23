@@ -3,6 +3,7 @@ import { SEO } from "@/components/SEO";
 import { JsonLd, createOrganizationSchema, createFAQSchema } from "@/components/JsonLd";
 import { MobileMenu } from "@/components/MobileMenu";
 import { Button } from "@/components/ui/button";
+import { useScroll } from "@/hooks/use-scroll";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,6 +15,8 @@ import { Plane, Euro, Shield, Clock, FileText, CheckCircle2, ChevronDown } from 
 import Link from "next/link";
 
 export default function Home() {
+  const { scrolled, scrollDirection } = useScroll();
+
   const situationCards = [
     {
       icon: Plane,
@@ -109,12 +112,21 @@ export default function Home() {
       
       <main className="min-h-screen bg-background">
         {/* Header */}
-        <header className="border-b border-border bg-card">
-          <div className="container py-4">
+        <header 
+          className={`
+            fixed top-0 left-0 right-0 z-50 border-b border-border bg-card/80 backdrop-blur-md
+            transition-all duration-300 ease-in-out
+            ${scrolled ? "py-2 shadow-lg" : "py-4 shadow-none"}
+            ${scrollDirection === "down" && scrolled ? "-translate-y-full" : "translate-y-0"}
+          `}
+        >
+          <div className="container">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Plane className="w-8 h-8 text-aviation-blue" />
-                <h1 className="text-2xl md:text-3xl font-bold">RekompensataLot.info</h1>
+                <Plane className={`text-aviation-blue transition-all duration-300 ${scrolled ? "w-6 h-6" : "w-8 h-8"}`} />
+                <h1 className={`font-bold transition-all duration-300 ${scrolled ? "text-xl md:text-2xl" : "text-2xl md:text-3xl"}`}>
+                  RekompensataLot.info
+                </h1>
               </div>
               <nav className="hidden md:flex gap-6 items-center">
                 <DropdownMenu>
@@ -239,7 +251,7 @@ export default function Home() {
         </header>
 
         {/* Hero Section */}
-        <section className="aviation-gradient text-white py-20 md:py-28">
+        <section className="aviation-gradient text-white py-20 md:py-28 mt-20">
           <div className="container">
             <div className="max-w-3xl mx-auto text-center space-y-6">
               <h2 className="text-4xl md:text-6xl font-bold leading-tight">
