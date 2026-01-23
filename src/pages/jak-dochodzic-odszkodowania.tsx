@@ -47,7 +47,8 @@ export default function JakDochodzicOdszkodowania() {
         headline: "Jak Dochodzić Odszkodowania za Lot - Procedura Prawna Krok po Kroku",
         description: "Szczegółowy przewodnik po procedurze dochodzenia rekompensaty za zakłócony lot lotniczy zgodnie z Rozporządzeniem EU 261/2004",
         datePublished: "2026-01-23",
-        dateModified: "2026-01-23"
+        dateModified: "2026-01-23",
+        url: "https://rekompensatalot.pl/jak-dochodzic-odszkodowania"
       })}
       {createBreadcrumbSchema([
         { name: "Strona główna", url: "https://rekompensatalot.pl" },

@@ -60,7 +60,8 @@ export default function TerminyPrzedawnieniaRoszczen() {
         headline: "Terminy Przedawnienia Roszczeń Lotniczych - Kompletny Przewodnik Prawny",
         description: "Wszystko o terminach przedawnienia roszczeń o rekompensatę za zakłócone loty lotnicze w krajach UE",
         datePublished: "2026-01-23",
-        dateModified: "2026-01-23"
+        dateModified: "2026-01-23",
+        url: "https://rekompensatalot.pl/terminy-przedawnienia-roszczen"
       })}
       {createBreadcrumbSchema([
         { name: "Strona główna", url: "https://rekompensatalot.pl" },
@@ -181,7 +182,7 @@ export default function TerminyPrzedawnieniaRoszczen() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-green-600 font-bold min-w-[20px]">•</span>
-                    <span><strong>Wszczęcie postępowania mediacyjnego</strong> (za zgodą obu stron)</span>
+                    <span><strong>W_equalTo postępowania mediacyjnego</strong> (za zgodą obu stron)</span>
                   </li>
                 </ul>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-4 italic">
