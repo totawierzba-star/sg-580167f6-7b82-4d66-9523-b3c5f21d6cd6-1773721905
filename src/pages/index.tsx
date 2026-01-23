@@ -166,39 +166,49 @@ export default function Home() {
                 </DropdownMenu>
 
                 <DropdownMenu>
-                  <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+                  <DropdownMenuTrigger className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                     Odszkodowania
                     <ChevronDown className="w-4 h-4" />
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent>
+                  <DropdownMenuContent className="w-64">
                     <DropdownMenuItem asChild>
-                      <Link href="/odszkodowanie-za-lot" className="cursor-pointer">
+                      <Link href="/odszkodowanie-za-lot" className="w-full cursor-pointer">
                         Odszkodowanie za Lot
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link href="/rekompensata-za-lot" className="cursor-pointer">
+                      <Link href="/rekompensata-za-lot" className="w-full cursor-pointer">
                         Rekompensata za Lot
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link href="/zwrot-za-lot" className="cursor-pointer">
+                      <Link href="/zwrot-za-lot" className="w-full cursor-pointer">
                         Zwrot za Lot
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link href="/paraliz-lotniska-amsterdam" className="cursor-pointer">
+                      <Link href="/paraliz-lotniska-amsterdam" className="w-full cursor-pointer">
                         Paraliż Amsterdam
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link href="/dlaczego-linie-odrzucaja-wnioski" className="cursor-pointer">
+                      <Link href="/dlaczego-linie-odrzucaja-wnioski" className="w-full cursor-pointer">
                         Dlaczego Linie Odrzucają Wnioski
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link href="/jak-wydac-odszkodowanie" className="cursor-pointer">
+                      <Link href="/jak-wydac-odszkodowanie" className="w-full cursor-pointer">
                         Jak Wydać Odszkodowanie
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/jak-dochodzic-odszkodowania" className="w-full cursor-pointer">
+                        Jak Dochodzić Odszkodowania
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/terminy-przedawnienia-roszczen" className="w-full cursor-pointer">
+                        Terminy Przedawnienia Roszczeń
                       </Link>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
