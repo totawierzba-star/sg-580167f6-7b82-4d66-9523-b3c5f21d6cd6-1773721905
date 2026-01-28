@@ -517,6 +517,7 @@ export default function Home() {
                   <li><Link href="/zwrot-za-lot" className="hover:text-foreground transition-colors">Zwrot za lot</Link></li>
                   <li><Link href="/firmy-odszkodowawcze" className="hover:text-foreground transition-colors">Firmy odszkodowawcze</Link></li>
                   <li><Link href="/porownanie-firm-odszkodowawczych" className="hover:text-foreground transition-colors">Porównanie firm</Link></li>
+                  <li><Link href="/bledy-w-reklamacji-lotu" className="hover:text-foreground transition-colors">Błędy w reklamacji</Link></li>
                 </ul>
               </div>
             </div>
