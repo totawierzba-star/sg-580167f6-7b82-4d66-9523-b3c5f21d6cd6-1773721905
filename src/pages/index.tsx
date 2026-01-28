@@ -228,6 +228,11 @@ export default function Home() {
                         Błędy w Reklamacji Lotu
                       </Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/samodzielnie-czy-z-prawnikiem" className="w-full cursor-pointer">
+                        Samodzielnie czy z prawnikiem
+                      </Link>
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
 
@@ -518,6 +523,7 @@ export default function Home() {
                   <li><Link href="/firmy-odszkodowawcze" className="hover:text-foreground transition-colors">Firmy odszkodowawcze</Link></li>
                   <li><Link href="/porownanie-firm-odszkodowawczych" className="hover:text-foreground transition-colors">Porównanie firm</Link></li>
                   <li><Link href="/bledy-w-reklamacji-lotu" className="hover:text-foreground transition-colors">Błędy w reklamacji</Link></li>
+                  <li><Link href="/samodzielnie-czy-z-prawnikiem" className="hover:text-foreground transition-colors">Samodzielnie czy z prawnikiem</Link></li>
                 </ul>
               </div>
             </div>

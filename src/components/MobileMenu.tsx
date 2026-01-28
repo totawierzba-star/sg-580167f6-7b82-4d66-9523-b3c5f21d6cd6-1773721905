@@ -42,8 +42,9 @@ export function MobileMenu() {
         { href: "/dlaczego-linie-odrzucaja-wnioski", label: "Dlaczego Linie Odrzucają" },
         { href: "/jak-wydac-odszkodowanie", label: "Jak Wydać Odszkodowanie" },
         { href: "/jak-dochodzic-odszkodowania", label: "Jak Dochodzić Odszkodowania" },
-        { href: "/terminy-przedawnienia-roszczen", label: "Terminy Przedawnienia" },
-        { href: "/bledy-w-reklamacji-lotu", label: "Błędy w Reklamacji" }
+        { href: "/terminy-przedawnienia-roszczen", label: "Terminy przedawnienia" },
+        { href: "/bledy-w-reklamacji-lotu", label: "Błędy w Reklamacji" },
+        { href: "/samodzielnie-czy-z-prawnikiem", label: "Samodzielnie czy z prawnikiem" }
       ]
     },
     firmy: {

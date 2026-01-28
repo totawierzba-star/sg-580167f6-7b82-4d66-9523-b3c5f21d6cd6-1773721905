@@ -165,7 +165,9 @@ export default function SamodzielnieCzyZPrawnikiem() {
     headline: "Samodzielnie czy z prawnikiem? Jak skutecznie walczyć o odszkodowanie za lot",
     description: "Kompleksowe porównanie samodzielnego dochodzenia odszkodowania od linii lotniczych vs. skorzystanie z profesjonalnego serwisu. Poznaj plusy, minusy i realną skuteczność każdej metody.",
     datePublished: "2026-01-28",
-    dateModified: "2026-01-28"
+    dateModified: "2026-01-28",
+    image: "https://rekompensatalot.pl/og-image.png",
+    url: "https://rekompensatalot.pl/samodzielnie-czy-z-prawnikiem"
   });
 
   const faqSchema = createFAQSchema([
@@ -217,9 +219,9 @@ export default function SamodzielnieCzyZPrawnikiem() {
         url="https://rekompensatalot.pl/samodzielnie-czy-z-prawnikiem"
         image="https://rekompensatalot.pl/og-image.png"
       />
-      <JsonLd schema={articleSchema} />
-      <JsonLd schema={faqSchema} />
-      <JsonLd schema={breadcrumbSchema} />
+      <JsonLd data={articleSchema} />
+      <JsonLd data={faqSchema} />
+      <JsonLd data={breadcrumbSchema} />
 
       <main className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
         {/* Navigation */}
@@ -667,7 +669,7 @@ export default function SamodzielnieCzyZPrawnikiem() {
                     <strong>Kiedy skorzystać z profesjonalnej pomocy?</strong>
                   </p>
                   <ul className="text-left mb-6">
-                    <li>Otrzymałeś odmowę z powodu „nadzwyczajnych okoliczności"</li>
+                    <li>Otrzymałeś odmowę z powodu „nadzwyczajnych okoliczności”</li>
                     <li>Sprawa jest skomplikowana (wielokrotne zmiany, niejasne przyczyny)</li>
                     <li>Zależy Ci na czasie i wysokiej skuteczności</li>
                     <li>Linia ignoruje Twoją korespondencję</li>
