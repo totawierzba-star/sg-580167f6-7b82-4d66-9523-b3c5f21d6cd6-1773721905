@@ -40,7 +40,10 @@ export function MobileMenu() {
         { href: "/zwrot-za-lot", label: "Zwrot za Lot" },
         { href: "/paraliz-lotniska-amsterdam", label: "Paraliż Amsterdam" },
         { href: "/dlaczego-linie-odrzucaja-wnioski", label: "Dlaczego Linie Odrzucają" },
-        { href: "/jak-wydac-odszkodowanie", label: "Jak Wydać Odszkodowanie" }
+        { href: "/jak-wydac-odszkodowanie", label: "Jak Wydać Odszkodowanie" },
+        { href: "/jak-dochodzic-odszkodowania", label: "Jak Dochodzić Odszkodowania" },
+        { href: "/terminy-przedawnienia-roszczen", label: "Terminy Przedawnienia" },
+        { href: "/bledy-w-reklamacji-lotu", label: "Błędy w Reklamacji" }
       ]
     },
     firmy: {
