@@ -57,7 +57,7 @@ export default function LotZPrzesiadkaEfektDomina() {
     },
     {
       question: "Czy linie lotnicze często odmawiają wypłaty przy efekcie domina?",
-      answer: "Tak, to jeden z najczęstszych scenariuszy odrzucenia. Linie argumentują, że „każdy lot był osobno w normie" lub że „to nie nasza wina, tylkoport lotniczy". W rzeczywistości prawo jasno stanowi: liczy się całkowite opóźnienie w miejscu docelowym."
+      answer: "Tak, to jeden z najczęstszych scenariuszy odrzucenia. Linie argumentują, że „każdy lot był osobno w normie” lub że „to nie nasza wina, tylko port lotniczy”. W rzeczywistości prawo jasno stanowi: liczy się całkowite opóźnienie w miejscu docelowym."
     },
     {
       question: "Jak udowodnić, że moje loty były na jednym bilecie?",
@@ -155,25 +155,25 @@ export default function LotZPrzesiadkaEfektDomina() {
   const commonMistakes = [
     {
       icon: XCircle,
-      mistake: "„Pierwszy lot był spóźniony tylko 20 minut, więc nie mam prawa do odszkodowania"",
+      mistake: "„Pierwszy lot był spóźniony tylko 20 minut, więc nie mam prawa do odszkodowania”",
       truth: "Błąd! Jeśli loty były na jednym bilecie i dotarłeś do celu z opóźnieniem >3h, należy Ci się rekompensata – nawet jeśli pierwszy segment był spóźniony minimalnie.",
       color: "text-red-600"
     },
     {
       icon: AlertTriangle,
-      mistake: "„Linia przebukowała mnie na inny lot, więc już się nie należy odszkodowanie"",
+      mistake: "„Linia przebukowała mnie na inny lot, więc już się nie należy odszkodowanie”",
       truth: "Błąd! Przebukowanie nie anuluje Twojego prawa. Jeśli mimo przebukowania dotarłeś do celu z opóźnieniem >3h, odszkodowanie nadal przysługuje.",
       color: "text-orange-600"
     },
     {
       icon: Clock,
-      mistake: "„Każdy lot był osobno punktualny, więc wszystko w porządku"",
+      mistake: "„Każdy lot był osobno punktualny, więc wszystko w porządku”",
       truth: "Błąd! Przy through ticket nie liczy się punktualność poszczególnych lotów, tylko czas dotarcia do miejsca docelowego. Efekt domina = podstawa do roszczenia.",
       color: "text-yellow-600"
     },
     {
       icon: FileText,
-      mistake: "„Kupiłem bilety na jednej stronie, więc to through ticket"",
+      mistake: "„Kupiłem bilety na jednej stronie, więc to through ticket”",
       truth: "Niekoniecznie! Niektóre platformy (np. Kiwi, Skyscanner) sprzedają oddzielne bilety jako pakiet. Sprawdź, czy masz jeden numer PNR, czy osobne potwierdzenia.",
       color: "text-blue-600"
     }
@@ -371,7 +371,7 @@ export default function LotZPrzesiadkaEfektDomina() {
             <Alert className="border-l-4 border-l-blue-500 bg-blue-50 dark:bg-blue-950/30">
               <AlertTriangle className="h-5 w-5 text-blue-600" />
               <AlertDescription className="text-base">
-                <strong className="text-blue-900 dark:text-blue-100">Kluczowa zasada:</strong> Przy lotach na jednym bilecie (through ticket) 
+                <strong className="text-blue-900 dark:text-blue-100">Kluczowa zasada:</strong> Przy lotach na jednym bilecie (tzw. through ticket) 
                 <strong> nie ma znaczenia, jak małe było opóźnienie pierwszego segmentu</strong>. Liczy się całkowity czas dotarcia 
                 do miejsca docelowego końcowego. Jeśli przekroczył 3 godziny – masz prawo do rekompensaty do 600 EUR.
               </AlertDescription>
@@ -623,7 +623,7 @@ export default function LotZPrzesiadkaEfektDomina() {
                 </h3>
                 <p className="text-base leading-relaxed mb-4">
                   Sprawy związane z efektem domina są <strong>jednymi z najtrudniejszych</strong> w reklamacjach lotniczych. 
-                  Linie często argumentują, że „pierwszy lot był w normie", „to wina portu lotniczego" lub „przebukowanie anulowało roszczenie".
+                  Linie często argumentują, że „pierwszy lot był w normie”, „to wina portu lotniczego” lub „przebukowanie anulowało roszczenie".
                 </p>
                 <p className="text-base leading-relaxed mb-4">
                   <strong>Pisanie samemu:</strong> Przygotuj się na długą walkę, wielokrotne odrzucenia i konieczność znajomości 
