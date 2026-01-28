@@ -123,7 +123,7 @@ export default function SamodzielnieCzyZPrawnikiem() {
       reason: "Proste, udokumentowane przypadki mają wyższe szanse powodzenia bez pomocy prawnej"
     },
     {
-      title: "Scenariusz 2: Odmowa z powodu „nadzwyczajnych okoliczności"",
+      title: "Scenariusz 2: Odmowa z powodu „nadzwyczajnych okoliczności”",
       situation: "Linia twierdzi, że opóźnienie było poza jej kontrolą (np. warunki pogodowe, strajk)",
       recommendation: "Profesjonalny serwis",
       reason: "Wymaga znajomości orzecznictwa i umiejętności weryfikacji argumentów linii"
@@ -175,7 +175,7 @@ export default function SamodzielnieCzyZPrawnikiem() {
     },
     {
       question: "Ile kosztuje profesjonalny serwis odszkodowawczy?",
-      answer: "Większość działa na zasadzie „no win, no fee" – prowizja 25-35% tylko w przypadku sukcesu. Brak ryzyka finansowego dla pasażera."
+      answer: "Większość działa na zasadzie „no win, no fee” – prowizja 25-35% tylko w przypadku sukcesu. Brak ryzyka finansowego dla pasażera."
     },
     {
       question: "Jaka jest skuteczność samodzielnej reklamacji?",
@@ -720,7 +720,7 @@ export default function SamodzielnieCzyZPrawnikiem() {
                 <CardContent className="p-6">
                   <h3 className="font-bold text-lg mb-2">Ile kosztuje profesjonalny serwis odszkodowawczy?</h3>
                   <p className="text-gray-700 dark:text-gray-300">
-                    Większość działa na zasadzie „no win, no fee" – prowizja 25-35% tylko w przypadku sukcesu. 
+                    Większość działa na zasadzie „no win, no fee” – prowizja 25-35% tylko w przypadku sukcesu. 
                     Brak ryzyka finansowego dla pasażera.
                   </p>
                 </CardContent>
