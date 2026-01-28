@@ -223,6 +223,11 @@ export default function Home() {
                         Terminy Przedawnienia Roszczeń
                       </Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/bledy-w-reklamacji-lotu" className="w-full cursor-pointer">
+                        Błędy w Reklamacji Lotu
+                      </Link>
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
 
