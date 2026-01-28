@@ -22,7 +22,7 @@ export default function BledyWReklamacjiLotu() {
       icon: XCircle,
       number: "1",
       title: "Akceptacja vouchera zamiast gotówki",
-      description: "Linie lotnicze często proponują voucher, mile lub zniżkę na przyszły lot, sugerując że to „równoważna forma rekompensaty".",
+      description: "Linie lotnicze często proponują voucher, mile lub zniżkę na przyszły lot, sugerując że to „równoważna forma rekompensaty”.",
       details: "Zgodnie z rozporządzeniem UE 261/2004, pasażer ma prawo do wypłaty gotówkowej (250–600 €). Voucher może być przyjęty tylko dobrowolnie. Po zaakceptowaniu vouchera linia często uznaje sprawę za zamkniętą.",
       color: "text-red-600"
     },
@@ -30,14 +30,14 @@ export default function BledyWReklamacjiLotu() {
       icon: AlertTriangle,
       number: "2",
       title: "Przyjęcie ogólnej odmowy bez weryfikacji",
-      description: "Typowa odpowiedź linii: „Lot został zakłócony z powodu nadzwyczajnych okoliczności."",
-      details: "Linia nie musi mieć racji tylko dlatego, że tak twierdzi. Często jako „nadzwyczajne" podawane są: braki załogi, problemy operacyjne, opóźnienia rotacyjne, decyzje biznesowe. W wielu takich przypadkach odszkodowanie nadal się należy.",
+      description: "Typowa odpowiedź linii: „Lot został zakłócony z powodu nadzwyczajnych okoliczności”.",
+      details: "Linia nie musi mieć racji tylko dlatego, że tak twierdzi. Często jako „nadzwyczajne” podawane są: braki załogi, problemy operacyjne, opóźnienia rotacyjne, decyzje biznesowe. W wielu takich przypadkach odszkodowanie nadal się należy.",
       color: "text-orange-600"
     },
     {
       icon: Clock,
       number: "3",
-      title: "Błędne przekonanie, że „minął termin"",
+      title: "Błędne przekonanie, że „minął termin”",
       description: "Niektóre linie informują, że reklamacja została złożona po terminie.",
       details: "To manipulacja. Rozporządzenie UE 261 nie przewiduje terminu na złożenie reklamacji. Obowiązuje termin przedawnienia: Polska do 1 roku, Niemcy, Rumunia, Portugalia 3 lata.",
       color: "text-yellow-600"
