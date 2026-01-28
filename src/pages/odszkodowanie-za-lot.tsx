@@ -136,6 +136,11 @@ export default function OdszkodowanieZaLot() {
                         Paraliż Amsterdam
                       </Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/bledy-w-reklamacji" className="cursor-pointer">
+                        Błędy w Reklamacji
+                      </Link>
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
 
