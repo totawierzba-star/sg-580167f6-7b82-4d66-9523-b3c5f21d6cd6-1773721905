@@ -189,6 +189,9 @@ export default function BledyWReklamacjiLotu() {
                     <DropdownMenuItem asChild>
                       <Link href="/terminy-przedawnienia-roszczen" className="w-full cursor-pointer">Terminy Przedawnienia</Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/samodzielnie-czy-z-prawnikiem" className="w-full cursor-pointer">Samodzielnie czy z prawnikiem?</Link>
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
 
@@ -437,6 +440,7 @@ export default function BledyWReklamacjiLotu() {
                   <li><Link href="/bledy-w-reklamacji-lotu" className="text-muted-foreground hover:text-foreground transition-colors">Błędy w reklamacji</Link></li>
                   <li><Link href="/jak-dochodzic-odszkodowania" className="text-muted-foreground hover:text-foreground transition-colors">Jak dochodzić odszkodowania</Link></li>
                   <li><Link href="/terminy-przedawnienia-roszczen" className="text-muted-foreground hover:text-foreground transition-colors">Terminy przedawnienia</Link></li>
+                  <li><Link href="/samodzielnie-czy-z-prawnikiem" className="text-muted-foreground hover:text-foreground transition-colors">Samodzielnie czy z prawnikiem?</Link></li>
                 </ul>
               </div>
             </div>

@@ -123,6 +123,11 @@ export default function RekompensataZaLot() {
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
+                      <Link href="/bledy-w-reklamacji-lotu" className="w-full cursor-pointer">
+                        Błędy w Reklamacji Lotu
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
                       <Link href="/paraliz-lotniska-amsterdam" className="cursor-pointer">
                         Paraliż Amsterdam
                       </Link>
@@ -635,8 +640,7 @@ export default function RekompensataZaLot() {
                   <li><Link href="/odszkodowanie-za-lot" className="hover:text-foreground transition-colors">Odszkodowanie za lot</Link></li>
                   <li><Link href="/rekompensata-za-lot" className="hover:text-foreground transition-colors">Rekompensata za lot</Link></li>
                   <li><Link href="/zwrot-za-lot" className="hover:text-foreground transition-colors">Zwrot za lot</Link></li>
-                  <li><Link href="/firmy-odszkodowawcze" className="hover:text-foreground transition-colors">Firmy odszkodowawcze</Link></li>
-                  <li><Link href="/porownanie-firm-odszkodowawczych" className="hover:text-foreground transition-colors">Porównanie firm</Link></li>
+                  <li><Link href="/bledy-w-reklamacji-lotu" className="hover:text-foreground transition-colors">Błędy w reklamacji</Link></li>
                 </ul>
               </div>
               <div className="mt-6 pt-6 border-t border-border text-sm text-muted-foreground">

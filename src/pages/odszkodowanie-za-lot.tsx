@@ -141,6 +141,11 @@ export default function OdszkodowanieZaLot() {
                         Błędy w Reklamacji
                       </Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/bledy-w-reklamacji-lotu" className="w-full cursor-pointer">
+                        Błędy w Reklamacji Lotu
+                      </Link>
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
 
@@ -666,6 +671,9 @@ export default function OdszkodowanieZaLot() {
                 <Link href="/anulowany-lot" className="hover:text-primary transition-colors">Anulowany Lot</Link>
                 <Link href="/lot-przesuniety" className="hover:text-primary transition-colors">Lot Przesunięty</Link>
                 <Link href="/porownanie-firm-odszkodowawczych" className="hover:text-primary transition-colors">Porównanie Firm</Link>
+                <ul className="flex flex-wrap gap-2">
+                  <li><Link href="/bledy-w-reklamacji-lotu" className="hover:text-foreground transition-colors">Błędy w reklamacji</Link></li>
+                </ul>
               </div>
               <div className="mt-6 pt-6 border-t border-border text-sm text-muted-foreground">
                 <p>© 2026 RekompensataLot.info. Wszelkie prawa zastrzeżone.</p>
