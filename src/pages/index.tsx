@@ -233,6 +233,11 @@ export default function Home() {
                         Samodzielnie czy z prawnikiem
                       </Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/lot-z-przesiadka-efekt-domina" className="w-full cursor-pointer">
+                        Lot z przesiadką
+                      </Link>
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
 
@@ -524,6 +529,7 @@ export default function Home() {
                   <li><Link href="/porownanie-firm-odszkodowawczych" className="hover:text-foreground transition-colors">Porównanie firm</Link></li>
                   <li><Link href="/bledy-w-reklamacji-lotu" className="hover:text-foreground transition-colors">Błędy w reklamacji</Link></li>
                   <li><Link href="/samodzielnie-czy-z-prawnikiem" className="hover:text-foreground transition-colors">Samodzielnie czy z prawnikiem</Link></li>
+                  <li><Link href="/lot-z-przesiadka-efekt-domina" className="hover:text-foreground transition-colors">Lot z przesiadką</Link></li>
                 </ul>
               </div>
             </div>

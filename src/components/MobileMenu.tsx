@@ -44,7 +44,8 @@ export function MobileMenu() {
         { href: "/jak-dochodzic-odszkodowania", label: "Jak Dochodzić Odszkodowania" },
         { href: "/terminy-przedawnienia-roszczen", label: "Terminy przedawnienia" },
         { href: "/bledy-w-reklamacji-lotu", label: "Błędy w Reklamacji" },
-        { href: "/samodzielnie-czy-z-prawnikiem", label: "Samodzielnie czy z prawnikiem" }
+        { href: "/samodzielnie-czy-z-prawnikiem", label: "Samodzielnie czy z prawnikiem" },
+        { href: "/lot-z-przesiadka-efekt-domina", label: "Lot z przesiadką" }
       ]
     },
     firmy: {

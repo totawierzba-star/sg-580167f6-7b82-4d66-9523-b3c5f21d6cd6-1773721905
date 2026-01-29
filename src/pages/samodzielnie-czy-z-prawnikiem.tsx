@@ -321,6 +321,9 @@ export default function SamodzielnieCzyZPrawnikiem() {
                     <DropdownMenuItem asChild>
                       <Link href="/samodzielnie-czy-z-prawnikiem" className="cursor-pointer">Samodzielnie czy z prawnikiem</Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/lot-z-przesiadka-efekt-domina" className="cursor-pointer">Lot z przesiadką</Link>
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
 
@@ -863,6 +866,7 @@ export default function SamodzielnieCzyZPrawnikiem() {
                   <li><Link href="/terminy-przedawnienia-roszczen" className="text-gray-400 hover:text-white transition-colors">Terminy przedawnienia</Link></li>
                   <li><Link href="/bledy-w-reklamacji-lotu" className="text-gray-400 hover:text-white transition-colors">Błędy w reklamacji</Link></li>
                   <li><Link href="/samodzielnie-czy-z-prawnikiem" className="text-gray-400 hover:text-white transition-colors">Samodzielnie czy z prawnikiem</Link></li>
+                  <li><Link href="/lot-z-przesiadka-efekt-domina" className="text-gray-400 hover:text-white transition-colors">Lot z przesiadką</Link></li>
                 </ul>
               </div>
             </div>

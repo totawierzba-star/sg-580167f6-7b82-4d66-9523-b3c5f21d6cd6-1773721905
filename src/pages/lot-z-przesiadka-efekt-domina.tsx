@@ -24,7 +24,10 @@ export default function LotZPrzesiadkaEfektDomina() {
   const articleSchema = createArticleSchema({
     headline: "Lot z przesiadką i efekt domina – Kto odpowiada za spóźnienie?",
     description: "Kompleksowy przewodnik wyjaśniający zasady odszkodowań przy lotach z przesiadką. Dowiedz się, kiedy przysługuje Ci rekompensata za efekt domina i jak liczyć opóźnienie na trasach łączonych.",
-    author: "RekompensataLot.pl",
+    author: {
+      "@type": "Organization",
+      name: "RekompensataLot.pl"
+    },
     datePublished: "2026-01-28",
     dateModified: "2026-01-28",
     url: "https://rekompensatalot.pl/lot-z-przesiadka-efekt-domina"
